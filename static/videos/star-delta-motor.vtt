@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00.000 --> 00:07.787
+Direct on line starting of large three-phase induction motors draws up to six hundred percent locked rotor current.
+
+00:07.787 --> 00:15.573
+In Experiment six, the Star Delta starter solves this in two stages.
+
+00:15.573 --> 00:23.360
+First, main contactor K1 and star contactor K2 close, reducing phase voltage and cutting starting current to one third.
+
+00:23.360 --> 00:31.146
+After the IEC TON timer expires, a critical fifty millisecond interlock gap ensures K2 opens completely before Delta contactor K3 closes, preventing a catastrophic phase short circuit.
+
+00:31.146 --> 00:38.933
+The motor then runs continuously in Delta at rated torque.
+

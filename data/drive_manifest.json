@@ -1,0 +1,32 @@
+{
+  "root_folder_id": "1BHLXPJVAv3QLjuICB3szQs_FolzZKIA_",
+  "folders": {
+    "db": "16cnrS16ZuOM2n46AwVJVC9vAWGmAH9fL",
+    "videos": "1LEck9RD7lRjDEIvyBIwA4OcOTauj5BNJ",
+    "docs": "1YEaeWR5qINsi29ObcdgcTv33ZSnjG7YB",
+    "backups": "1U4pxSgoBiWpvzjHCJIn0JfnRHgm-AG5h"
+  },
+  "files": {
+    "users.json": "1n3zc2MrCQcJiwbYLYqicCM0FgyVXQCoq",
+    "progress.json": "1w4fvYM-HU6r515x8zbg2IN5KXeSvEFO7",
+    "consents.json": "1PEpdUah5G4Hj3jB4uvg_I9lJ50OcdZ_w",
+    "audit_logs.json": "15nBViPfkz4UoCVIfIT562kggMO_LNJ6c",
+    "announcements.json": "1jkPJWIHGdAj4wLp5M9hzhy3h1_lRQ5PX"
+  },
+  "videos": {
+    "pid_alarms_ot_security.mp4": "1CSPpdQDnvHuG3X9ssl24IFnAM4YAqS5A",
+    "plc_scan_and_ladder.mp4": "1MLTyd8DTw2x0A5tC51XIkZ4uhlP5QAHa",
+    "scada_opcua_architecture.mp4": "1MpZcbhQVbYbux2GkChp1NGG8TAMQuR-H",
+    "star_delta_motor_control.mp4": "1Kbi1PxPYSJZg4sk2fT5t2nb6CFo4e2FP"
+  },
+  "docs": {
+    "PLC_and_SCADA_5_Day_Training_Plan.pdf": "1_eCuDiO3Rb-bM9NjZN4N2vNX-4Kvuzoj",
+    "door bell hmi.pdf": "18C7eBdrThCNUsuvK5p6HIPyyM7dbbOHV",
+    "door bell program.pdf": "1dPGuoSbyyrnZRyLVNVA5j7L-Ml_xRUYU",
+    "exp 3 by s.pdf": "1eDNY-xDdRUrBUIjHJWt1q7COO68cDywC",
+    "exp 4 by s.pdf": "10JyiHIgI70KdZc4cBtUskt269Z1O10yZ",
+    "exp1 by s.pdf": "1hpU3v54pdRvWFniBXH7UrN7VxJcZAbDv",
+    "exp2 by s.pdf": "1Q9o06GcEffPZ8-oXASnLX7-kDWY7Z9yI"
+  },
+  "initialized_at": "2026-12-15T13:32:28.120381Z"
+}

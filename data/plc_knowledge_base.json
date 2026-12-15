@@ -1,0 +1,4015 @@
+{
+  "experiments": [
+    {
+      "id": 1,
+      "title": "Door Bell",
+      "task": "The bell fitted inside the flat must ring whenever either the front-door switch or the gate switch is operated.",
+      "sequence": [
+        "Moving the toggle switch upward energises the GATE input. Pressing the gate switch at this position makes the indicator LED blink and sounds the buzzer.",
+        "Moving the toggle switch downward energises the DOOR input. Pressing the door switch at this position makes the indicator LED blink and sounds the buzzer."
+      ],
+      "io": [
+        {
+          "address": "I0.0",
+          "description": "Gate"
+        },
+        {
+          "address": "I0.1",
+          "description": "Door"
+        },
+        {
+          "address": "Q0.0",
+          "description": "Buzzer"
+        }
+      ],
+      "commissioning": [
+        "Wire the panel exactly as per the Input / Output list above.",
+        "Connect the power supply — +24 V and 0 V — to the panel terminals.",
+        "Download / upload the program to the PLC and run it."
+      ],
+      "truth_table": [],
+      "category": "Basic Applications"
+    },
+    {
+      "id": 2,
+      "title": "Switching of Lights",
+      "task": "A selector switch decides which of two lamps (Lamp 1 or Lamp 2) is switched on.",
+      "sequence": [
+        "When push button 1 is actuated (input = 1), Lamp 1 lights up and stays on until the same button is pressed again.",
+        "When push button 2 is actuated (input = 1), Lamp 2 lights up and stays on until the same button is pressed again."
+      ],
+      "io": [
+        {
+          "address": "I0.0",
+          "description": "Lamp 1 toggle / input 1"
+        },
+        {
+          "address": "I0.1",
+          "description": "Lamp 2 toggle / input 2"
+        },
+        {
+          "address": "Q0.0",
+          "description": "Lamp 1 output"
+        },
+        {
+          "address": "Q0.1",
+          "description": "Lamp 2 output"
+        }
+      ],
+      "commissioning": [
+        "Wire the panel exactly as per the Input / Output list above.",
+        "Connect the power supply — +24 V and 0 V — to the panel terminals.",
+        "Download / upload the program to the PLC and run it."
+      ],
+      "truth_table": [],
+      "category": "Basic Applications"
+    },
+    {
+      "id": 3,
+      "title": "Silo Control",
+      "task": "In a mixing plant, a toggle switch selects which of two bulk materials is fed to the mixing container.",
+      "sequence": [
+        "With the selector switch OFF, actuating the push button admits bulk material B into the mixing container.",
+        "With the selector switch ON, actuating the push button admits bulk material A into the mixing container.",
+        "Silo A is opened by a cylinder controlled through solenoid valve Y1; silo B is opened by a cylinder controlled through solenoid valve Y2."
+      ],
+      "io": [
+        {
+          "address": "I0.0",
+          "description": "Selector switch"
+        },
+        {
+          "address": "I0.1",
+          "description": "Push button"
+        },
+        {
+          "address": "Q0.0",
+          "description": "Silo A"
+        },
+        {
+          "address": "Q0.1",
+          "description": "Silo B"
+        }
+      ],
+      "commissioning": [
+        "Wire the panel exactly as per the Input / Output list above.",
+        "Connect the power supply — +24 V and 0 V — to the panel terminals.",
+        "Download / upload the program to the PLC and run it."
+      ],
+      "truth_table": [],
+      "category": "Basic Applications"
+    },
+    {
+      "id": 4,
+      "title": "Seven Segment Display",
+      "task": "A 3-bit binary code is converted to its equivalent decimal value and shown on a seven-segment display.",
+      "sequence": [
+        "When the Start button is pressed with S1 = 0, S2 = 0, S3 = 0, the display shows 0.",
+        "Every segment of the display is wired to an individual output; the displayed digit therefore depends on the combination of S1, S2 and S3."
+      ],
+      "io": [
+        {
+          "address": "I0.0",
+          "description": "START"
+        },
+        {
+          "address": "I0.1",
+          "description": "STOP"
+        },
+        {
+          "address": "I0.2",
+          "description": "S3"
+        },
+        {
+          "address": "I0.3",
+          "description": "S2"
+        },
+        {
+          "address": "I0.4",
+          "description": "S1"
+        },
+        {
+          "address": "I0.6",
+          "description": "Reset"
+        },
+        {
+          "address": "Q0.0",
+          "description": "Segment a"
+        },
+        {
+          "address": "Q0.1",
+          "description": "Segment b"
+        },
+        {
+          "address": "Q0.2",
+          "description": "Segment c"
+        },
+        {
+          "address": "Q0.3",
+          "description": "Segment d"
+        },
+        {
+          "address": "Q0.4",
+          "description": "Segment e"
+        },
+        {
+          "address": "Q0.5",
+          "description": "Segment f"
+        },
+        {
+          "address": "Q0.6",
+          "description": "Segment g"
+        }
+      ],
+      "commissioning": [
+        "Wire the panel exactly as per the Input / Output list above.",
+        "Connect the power supply — +24 V and 0 V — to the panel terminals.",
+        "Download / upload the program to the PLC and run it."
+      ],
+      "truth_table": [
+        [
+          "S3 (I0.2)",
+          "S2 (I0.3)",
+          "S1 (I0.4)",
+          "Digit shown"
+        ],
+        [
+          "OFF",
+          "OFF",
+          "OFF",
+          "0"
+        ],
+        [
+          "OFF",
+          "OFF",
+          "ON",
+          "1"
+        ],
+        [
+          "OFF",
+          "ON",
+          "OFF",
+          "2"
+        ],
+        [
+          "OFF",
+          "ON",
+          "ON",
+          "3"
+        ],
+        [
+          "ON",
+          "OFF",
+          "OFF",
+          "4"
+        ],
+        [
+          "ON",
+          "OFF",
+          "ON",
+          "5"
+        ],
+        [
+          "ON",
+          "ON",
+          "OFF",
+          "6"
+        ],
+        [
+          "ON",
+          "ON",
+          "ON",
+          "7"
+        ]
+      ],
+      "category": "Basic Applications"
+    },
+    {
+      "id": 5,
+      "title": "Starter Control",
+      "task": "A 3-phase slip-ring induction motor with high rotor resistance is started, and the rotor resistance is cut out in steps until the motor is bypassed and runs at rated speed.",
+      "sequence": [
+        "Energise main contactor K1 — the motor begins to run.",
+        "Energise contactor K2 after a short time delay.",
+        "Once K2 is energised, energise K3 after the desired delay and de-energise K2.",
+        "Once K3 is energised, energise K4 after the desired delay and de-energise K3.",
+        "The motor now runs at rated speed with all rotor resistance bypassed."
+      ],
+      "io": [],
+      "commissioning": [
+        "Wire the panel exactly as per the Input / Output list above.",
+        "Connect the power supply — +24 V and 0 V — to the panel terminals.",
+        "Download / upload the program to the PLC and run it."
+      ],
+      "truth_table": [],
+      "category": "Motor & Starter Controls"
+    },
+    {
+      "id": 6,
+      "title": "Star-Delta Starter",
+      "task": "A 3-phase induction motor is started in star connection and then switched over to delta connection after a set time delay.",
+      "sequence": [
+        "Energise the star contactor K2.",
+        "Energise the main contactor K1 after a short delay — the motor runs in star connection.",
+        "De-energise K2 after the desired run time and energise the delta contactor K3 shortly after.",
+        "The short gap between de-energising K2 and energising K3 guarantees the star contactor is fully open before the delta contactor closes, avoiding a short circuit.",
+        "The motor now runs continuously in delta connection."
+      ],
+      "io": [],
+      "commissioning": [
+        "Wire the panel exactly as per the Input / Output list above.",
+        "Connect the power supply — +24 V and 0 V — to the panel terminals.",
+        "Download / upload the program to the PLC and run it."
+      ],
+      "truth_table": [],
+      "category": "Motor & Starter Controls"
+    },
+    {
+      "id": 7,
+      "title": "Sequential Control of Motor",
+      "task": "Four motors must start in sequence, with the running motor determined by a running numeric total.",
+      "sequence": [
+        "Motor 1 runs when the running total exceeds 15.",
+        "Motor 2 runs when the running total is between 10 and 25.",
+        "Motor 3 runs when the running total is between 20 and 35.",
+        "Motor 4 runs when the running total is below 30 or above 5.",
+        "The total resets automatically once it exceeds 40."
+      ],
+      "io": [],
+      "commissioning": [
+        "Wire the panel exactly as per the Input / Output list above.",
+        "Connect the power supply — +24 V and 0 V — to the panel terminals.",
+        "Download / upload the program to the PLC and run it."
+      ],
+      "truth_table": [],
+      "category": "Motor & Starter Controls"
+    },
+    {
+      "id": 8,
+      "title": "Traffic Light Control",
+      "task": "A 4-way junction is controlled so that only one direction shows green at a time. Green burns for 10 s, preceded by 5 s of yellow, followed by red; the cycle rotates clockwise through North, East, South and West.",
+      "sequence": [
+        "The cycle begins with an immediate green signal on the North approach.",
+        "Each approach in turn follows the green → yellow → red sequence before handing over to the next approach in the clockwise direction.",
+        "The full cycle then repeats continuously."
+      ],
+      "io": [],
+      "commissioning": [
+        "Wire the panel exactly as per the Input / Output list above.",
+        "Connect the power supply — +24 V and 0 V — to the panel terminals.",
+        "Download / upload the program to the PLC and run it."
+      ],
+      "truth_table": [],
+      "category": "Automation Systems"
+    },
+    {
+      "id": 9,
+      "title": "Combination Lock",
+      "task": "An electronic lock opens only when the correct binary combination is presented together with the Open command; an incorrect combination with the Open command triggers an alarm instead.",
+      "sequence": [
+        "Suppose D0, D1 and D2 form the required combination.",
+        "If the presented signals match the required combination and the Open command is given, the lock-open solenoid energises for 3 seconds — long enough to open the lock.",
+        "If the presented signals do not match and the Open command is given, the alarm sounds for 3 seconds instead."
+      ],
+      "io": [],
+      "commissioning": [
+        "Wire the panel exactly as per the Input / Output list above.",
+        "Connect the power supply — +24 V and 0 V — to the panel terminals.",
+        "Download / upload the program to the PLC and run it."
+      ],
+      "truth_table": [],
+      "category": "Automation Systems"
+    },
+    {
+      "id": 10,
+      "title": "Washing Machine",
+      "task": "Pressing Start begins a complete wash cycle made up of a wash stage and a spin stage.",
+      "sequence": [
+        "Operating the Start switch begins the cycle.",
+        "Wash: if the level sensor shows insufficient water, the inlet valve opens until the desired level is reached; the drum then tumbles clockwise/counter-clockwise for a set duration before the drain valve opens. The Wash lamp stays on throughout.",
+        "Rinse: the Rinse lamp stays on while fresh water is taken in, the drum tumbles CW/CCW, and the water is drained again.",
+        "Spin: spinning starts automatically once rinsing finishes; the Spin lamp remains on continuously.",
+        "The process is interlocked so that it cannot proceed while the door is open."
+      ],
+      "io": [],
+      "commissioning": [
+        "Wire the panel exactly as per the Input / Output list above.",
+        "Connect the power supply — +24 V and 0 V — to the panel terminals.",
+        "Download / upload the program to the PLC and run it."
+      ],
+      "truth_table": [],
+      "category": "Automation Systems"
+    },
+    {
+      "id": 11,
+      "title": "Drink Dispenser",
+      "task": "A coin is inserted and sensed; pressing a drink button then dispenses the corresponding drink and keeps the coin, while pressing Reject returns the coin without dispensing anything.",
+      "sequence": [
+        "Once the coin sensor detects a coin, the coin-hold solenoid energises.",
+        "Pressing any drink button energises the coin-accept solenoid (accepting the coin) and simultaneously energises the solenoid for the selected drink so that it is dispensed.",
+        "For example, pressing the Limca button after a coin is held dispenses Limca. A fresh coin must be inserted before another drink can be selected — pressing a drink button without a new coin produces no output.",
+        "If Reject is pressed while a coin is held, the coin-hold solenoid de-energises and the coin is returned instead of accepted."
+      ],
+      "io": [],
+      "commissioning": [
+        "Wire the panel exactly as per the Input / Output list above.",
+        "Connect the power supply — +24 V and 0 V — to the panel terminals.",
+        "Download / upload the program to the PLC and run it."
+      ],
+      "truth_table": [],
+      "category": "Industrial Processes"
+    },
+    {
+      "id": 12,
+      "title": "Resistance Welding",
+      "task": "In Auto mode the weld cycle repeats on its own; in Manual mode it starts only when the Start button is pressed. Adequate squeeze, weld and hold times must be observed, and the secondary coil / SCR temperature must be monitored.",
+      "sequence": [
+        "On pressing Start, valve V1 closes to clamp the job and the squeeze timer begins.",
+        "The weld timer starts as soon as the squeeze time elapses.",
+        "The synchronised heating control passes current through the welding-transformer primary for the duration of the weld timer.",
+        "The hold timer starts immediately the weld time is over, allowing the joint to settle.",
+        "Valve V1 re-opens once the hold time elapses so the job can be removed, and the off timer then runs to allow time for changing the job — completing one cycle, which repeats automatically in Auto mode.",
+        "If the secondary/SCR temperature exceeds the safe limit, the cooling-water pump switches on automatically and switches off again once the temperature returns to normal."
+      ],
+      "io": [],
+      "commissioning": [
+        "Wire the panel exactly as per the Input / Output list above.",
+        "Connect the power supply — +24 V and 0 V — to the panel terminals.",
+        "Download / upload the program to the PLC and run it."
+      ],
+      "truth_table": [],
+      "category": "Industrial Processes"
+    },
+    {
+      "id": 13,
+      "title": "Elevator Simulator",
+      "task": "A lift can be summoned from any floor call switch or from the in-car control panel. It will not run with any floor door open, stops at the requested floor, and shows the correct up/down indication while travelling.",
+      "sequence": [
+        "Before starting, the door limit switch must show closed and one floor-position input must be set to reflect the lift's current floor.",
+        "Pressing the Call-Ground push button commands downward travel; the direction LEDs confirm downward motion, and the floor-position inputs are updated once the lift reaches Ground.",
+        "Pressing the Call-2 push button commands upward travel; the direction LEDs confirm upward motion, and the floor-position inputs are updated once the lift reaches the requested floor.",
+        "The motor-ON indicator stays lit for the entire time the lift is travelling, whether up or down."
+      ],
+      "io": [],
+      "commissioning": [
+        "Wire the panel exactly as per the Input / Output list above.",
+        "Connect the power supply — +24 V and 0 V — to the panel terminals.",
+        "Download / upload the program to the PLC and run it."
+      ],
+      "truth_table": [],
+      "category": "Industrial Processes"
+    },
+    {
+      "id": 14,
+      "title": "Bottling Plant",
+      "task": "Bottles are filled, labelled and capped in sequence on a conveyor, with each operation starting only once the previous one has finished.",
+      "sequence": [
+        "Confirm the milk container has sufficient level and the conveyor is ready, then switch on the system.",
+        "Pressing Conveyor-ON starts the bottles moving.",
+        "When a bottle reaches the Bottle-Stop sensor, the conveyor halts and the filling valve opens until the set level is reached.",
+        "The conveyor then resumes and carries the bottle to the labelling station, where the label sensor triggers the label applicator.",
+        "The bottle moves on to the capping station, where the capping piston seats the cap securely.",
+        "The finished bottle is carried away and the cycle repeats automatically for the next bottle."
+      ],
+      "io": [],
+      "commissioning": [
+        "Wire the panel exactly as per the Input / Output list above.",
+        "Connect the power supply — +24 V and 0 V — to the panel terminals.",
+        "Download / upload the program to the PLC and run it."
+      ],
+      "truth_table": [],
+      "category": "Industrial Processes"
+    },
+    {
+      "id": 15,
+      "title": "Parking Garage",
+      "task": "The system must automatically detect vehicles entering and leaving, keep a count of free parking spaces, and display whether the garage is Full or has space Available.",
+      "sequence": [
+        "When a car arrives, the entry sensor checks whether a space is free; if so, the entry gate opens.",
+        "Once the car has parked, the gate closes and the occupied-slot count updates.",
+        "When a car leaves, the exit sensors operate the exit gate and the count updates again.",
+        "The display shows Space Full or Space Available according to the current count."
+      ],
+      "io": [],
+      "commissioning": [
+        "Wire the panel exactly as per the Input / Output list above.",
+        "Connect the power supply — +24 V and 0 V — to the panel terminals.",
+        "Download / upload the program to the PLC and run it."
+      ],
+      "truth_table": [],
+      "category": "Industrial Processes"
+    },
+    {
+      "id": 16,
+      "title": "Tank Level Control",
+      "task": "Liquid level in a tank is maintained automatically between a low and high set point using an inlet valve, an outlet valve and a stirrer.",
+      "sequence": [
+        "Press Start to begin the process.",
+        "When the low-level sensor is active, the inlet valve opens to fill the tank.",
+        "The stirrer runs throughout filling to keep the liquid mixed.",
+        "The inlet valve closes as soon as the high-level sensor is triggered.",
+        "The outlet valve then opens to discharge the liquid, and the whole cycle repeats automatically."
+      ],
+      "io": [],
+      "commissioning": [
+        "Wire the panel exactly as per the Input / Output list above.",
+        "Connect the power supply — +24 V and 0 V — to the panel terminals.",
+        "Download / upload the program to the PLC and run it."
+      ],
+      "truth_table": [],
+      "category": "Tank & Thermal Systems"
+    },
+    {
+      "id": 17,
+      "title": "Oven Control",
+      "task": "An industrial-automation training oven panel with START, STOP, selectable 1/2/3-minute timers, PAUSE and DOOR-OPEN inputs, plus a simulated temperature scale and View-Lamp / Oven-ON indicators.",
+      "sequence": [
+        "Pressing Start switches on the oven and the View Lamp.",
+        "The operator selects a heating duration of 1, 2 or 3 minutes; the simulated temperature scale rises during this period.",
+        "Pause temporarily halts the cycle; pressing Start again resumes it from where it left off.",
+        "The oven switches off and all indicators clear once the selected time elapses or Stop is pressed.",
+        "The door-open interlock prevents the oven from heating while the door is open."
+      ],
+      "io": [],
+      "commissioning": [
+        "Wire the panel exactly as per the Input / Output list above.",
+        "Connect the power supply — +24 V and 0 V — to the panel terminals.",
+        "Download / upload the program to the PLC and run it."
+      ],
+      "truth_table": [],
+      "category": "Tank & Thermal Systems"
+    },
+    {
+      "id": 18,
+      "title": "Reaction Vessel",
+      "task": "The reaction vessel fills through inlet valve V1; the heater and stirrer then maintain the desired temperature and mixing while level, temperature and pressure are continuously monitored, with outlet valve V2 releasing the finished batch.",
+      "sequence": [
+        "Pressing Start opens inlet valve V1 and fills the vessel until the high-level sensor trips.",
+        "The heater and stirrer switch on to heat and mix the contents uniformly.",
+        "Temperature and pressure sensors are monitored throughout; the cooling-water valve V3 or the safety valve activates automatically if either limit is approached or exceeded.",
+        "Once the reaction is complete, outlet valve V2 opens to discharge the batch and the system stops automatically."
+      ],
+      "io": [],
+      "commissioning": [
+        "Wire the panel exactly as per the Input / Output list above.",
+        "Connect the power supply — +24 V and 0 V — to the panel terminals.",
+        "Download / upload the program to the PLC and run it."
+      ],
+      "truth_table": [],
+      "category": "Advanced Process Control"
+    },
+    {
+      "id": 19,
+      "title": "Process Control Trainer",
+      "task": "Liquid is transferred by pump from the sump (main storage) tank to a reaction tank, dosed with acid through valve V1, mixed by a stirrer and monitored with a pH sensor before being drained.",
+      "sequence": [
+        "Pressing Start begins the process.",
+        "The pump transfers liquid from the sump tank to the reaction tank.",
+        "Once the desired level is reached, valve V1 opens to dose acid from the acid tank.",
+        "The stirrer mixes the solution while the pH sensor monitors the reaction.",
+        "Once the required pH / process condition is reached, the drain valve opens to discharge the batch.",
+        "The process stops automatically, or immediately on pressing Stop."
+      ],
+      "io": [],
+      "commissioning": [
+        "Wire the panel exactly as per the Input / Output list above.",
+        "Connect the power supply — +24 V and 0 V — to the panel terminals.",
+        "Download / upload the program to the PLC and run it."
+      ],
+      "truth_table": [],
+      "category": "Advanced Process Control"
+    }
+  ],
+  "training_schedule": [
+    {
+      "day": "Day 1",
+      "focus": "PLC Architecture & Discrete Logic",
+      "morning": "Automation hierarchy; PLC hardware anatomy (CPU, PSU, I/O modules); sink vs. source wiring; cyclic execution engine.",
+      "afternoon": "Hardware wiring; CPU/rack configuration; basic Ladder Logic (NO/NC, seal-in latching, interlocks)."
+    },
+    {
+      "day": "Day 2",
+      "focus": "Advanced Instructions & Analog Handling",
+      "morning": "Timers (TON, TOF, TP), counters (CTU, CTD); comparison blocks; analog scaling fundamentals (4–20 mA, 0–10 V).",
+      "afternoon": "Multi-stage sequencing (batching/traffic lights); analog sensor linear scaling (raw-to-engineering) and limit thresholds."
+    },
+    {
+      "day": "Day 3",
+      "focus": "SCADA Architecture & GUI Design",
+      "morning": "SCADA vs. HMI/DCS; client-server models; tag database structures (memory vs. I/O); ISA-101 design principles.",
+      "afternoon": "Building static & dynamic screens; linking tag animation properties (color change, visibility, bar filling, sliders)."
+    },
+    {
+      "day": "Day 4",
+      "focus": "PLC–SCADA Integration & Comms",
+      "morning": "Industrial networking (Modbus TCP/RTU, OPC UA, PROFINET); driver configuration; polling rates and data consistency.",
+      "afternoon": "Active OPC UA/Ethernet link setup; tag dictionary mapping; bidirectional control (SCADA buttons triggering PLC outputs)."
+    },
+    {
+      "day": "Day 5",
+      "focus": "Alarms, Trending & Capstone Project",
+      "morning": "Alarm lifecycle (ISA-18.2: Low/High limits); real-time & historical trending; system diagnostics and fault handling.",
+      "afternoon": "Capstone Project: Automated Tank Level & Pump Control station with full SCADA GUI, trend chart, and alarm banners."
+    }
+  ],
+  "training_plan_notes": [
+    "FIVE-DAY PLC & SCADA TRAINING PROGRAM",
+    "Course Curriculum & Schedule",
+    "1. Course Schedule Overview",
+    "2. Detailed Daily Syllabus",
+    "Day 1: PLC Hardware Foundations & Basic Ladder Logic",
+    "Theory: Industrial automation hierarchy, PLC architecture (CPU, power supply, digital input/output modules). Understanding pull-up/pull-down safety, and cyclic scan execution (Read Inputs -> Execute Logic -> Write Outputs -> Diagnostics).",
+    "Lab Session:",
+    "Hardware configuration in the programming environment. Wiring discrete devices, testing emergency stop circuits, Direct On Line (DOL) motor starters with latching/seal-in logic, and motor forward/reverse interlock circuits.",
+    "Day 2: Process Timing, Counting & Analog Signal Scaling",
+    "Theory: Timer operations (TON, TOF, TP), counter functions (CTU, CTD, CTUD), edge detection triggers (R_TRIG, F_TRIG). Analog signal principles: 0–10 V vs. 4–20 mA current loops, resolution bits, and unipolar/bipolar linear conversion formulas.",
+    "Lab Session:",
+    "Implementing multi-stage conveyor sequencing logic using cascading timers. Automatic batching/parts sorting with counter thresholds.",
+    "Scaling analog level transmitter signals (0–27648 raw counts to 0.0–100.0% engineering units) with limit checking.",
+    "Day 3: SCADA Architecture & Human-Machine Interface Design",
+    "Theory: SCADA architecture (Client-Server, MTU, RTU). Comparison between SCADA, HMI, and DCS. ISA-101 High-Performance HMI guidelines for situational awareness. Tag management: internal memory tags, direct I/O address tags, and data block addressing.",
+    "Lab Session:",
+    "Building project graphics in SCADA runtime.",
+    "Developing mimic screens with tanks, pumps, control valves, and pipelines.",
+    "Binding dynamic visual properties: multi-state color changes, bar level indicators, visibility toggles, and slider inputs.",
+    "Day 4: Industrial Networking & Live System Integration",
+    "Theory: Industrial communication protocols: Modbus TCP/IP, Ethernet/IP, PROFINET, and OPC UA. Understanding communication drivers, client/server tag polling rates, scan classes, and transmission error handling.",
+    "Lab Session:",
+    "Establishing an active communication link between the PLC and SCADA via OPC UA / Modbus TCP. Importing and mapping PLC tag dictionaries into SCADA.",
+    "Verifying bidirectional control: operator pushbuttons controlling physical outputs and setpoints.",
+    "Day 5: Alarms, Historian/Trending & Integrated Capstone Project",
+    "Theory: Alarm lifecycle management (ISA-18.2): Low-Low, Low, High, and High-High priority levels, deadbands, and event logging. Real-time vs. historical data logging and database archiving. System troubleshooting and communication diagnostics.",
+    "Lab Session & Capstone:",
+    "Configuring alarm banners with acknowledgment logic and real-time trend charts.",
+    "Capstone Project:",
+    "End-to-end Automated Tank Level & Batching Station integrating PLC sequencing, analog PID/level control, and complete supervisory SCADA dashboard."
+  ],
+  "decks": [
+    {
+      "day": 1,
+      "filename": "Day1_PLC_Hardware_and_Ladder_Logic.pptx",
+      "slide_count": 35,
+      "slides": [
+        {
+          "title": "PLC Hardware Foundations & Basic Ladder Logic",
+          "snippet": ""
+        },
+        {
+          "title": "Today's Plan",
+          "snippet": "2 · 1 · PLC Basics"
+        },
+        {
+          "title": "Part 1: Theory",
+          "snippet": "PLC architecture, wiring, the scan cycle and ladder logic fundamentals"
+        },
+        {
+          "title": "Automation Hierarchy",
+          "snippet": "4 · 1 · Field Level"
+        },
+        {
+          "title": "What is a PLC?",
+          "snippet": "5 · Industrial computer for control tasks · Built for dust, heat and vibration"
+        },
+        {
+          "title": "Relay Logic vs. PLC Control",
+          "snippet": "6 · Relay Panel · Hard-wired logic"
+        },
+        {
+          "title": "PLC Hardware Anatomy",
+          "snippet": "7 · 1 · CPU"
+        },
+        {
+          "title": "Types of PLC",
+          "snippet": "8 · 1 · Compact PLC"
+        },
+        {
+          "title": "Power Supply & Grounding",
+          "snippet": "9 · Mains in, 24 V DC out · Size for the load plus 20–30 % margin"
+        },
+        {
+          "title": "Digital I/O Signals",
+          "snippet": "10 · Field Device · Direction"
+        },
+        {
+          "title": "Input vs. Output Modules",
+          "snippet": "11 · Input Modules · Sense switches and sensors"
+        },
+        {
+          "title": "Sink vs. Source Wiring",
+          "snippet": "12 · Sourcing (PNP) · Output supplies +24 V to the load"
+        },
+        {
+          "title": "Pull-Up, Pull-Down & Fail-Safe",
+          "snippet": "13 · A floating input has an unknown state · Pull-up / pull-down sets the default"
+        },
+        {
+          "title": "Cyclic Scan Execution",
+          "snippet": "14 · 1 · Read Inputs"
+        },
+        {
+          "title": "Scan Time & Memory",
+          "snippet": "15 · Inputs are copied to an input image · Outputs are written from an output image"
+        },
+        {
+          "title": "Ladder Logic Basics",
+          "snippet": "16 · 1 · Rails"
+        },
+        {
+          "title": "NO & NC Contacts",
+          "snippet": "17 · | | · PB1 (I0.0)"
+        },
+        {
+          "title": "AND / OR Logic",
+          "snippet": "18 · | | · A (I0.0)"
+        },
+        {
+          "title": "Seal-In (Latching) Logic",
+          "snippet": "19 · | | · START (I0.0)"
+        },
+        {
+          "title": "Forward / Reverse Interlock",
+          "snippet": "20 · | | · FWD_PB (I0.0)"
+        },
+        {
+          "title": "Emergency-Stop Circuit Design",
+          "snippet": "21 · Use hard-wired NC contacts · Cut power to actuators directly"
+        },
+        {
+          "title": "DOL Motor Starter",
+          "snippet": "22 · Contactor connects motor to the supply · Control circuit is low voltage"
+        },
+        {
+          "title": "Programming Best Practices",
+          "snippet": "23 · 1 · Symbolic Names"
+        },
+        {
+          "title": "Part 2: Hands-on Lab",
+          "snippet": "Wiring, hardware configuration and ladder programs on the trainer"
+        },
+        {
+          "title": "Lab Safety Rules",
+          "snippet": "25 · Isolate power before wiring · Use the 24 V trainer, not mains"
+        },
+        {
+          "title": "Lab Equipment",
+          "snippet": "26 · Item · Purpose"
+        },
+        {
+          "title": "Lab 1: Hardware Configuration",
+          "snippet": "27 · 1 · Create the project"
+        },
+        {
+          "title": "Lab 2: Wiring Digital Inputs",
+          "snippet": "28 · 1 · Identify sink / source"
+        },
+        {
+          "title": "Lab 3: Outputs & E-Stop",
+          "snippet": "29 · 1 · Wire indicator lamps"
+        },
+        {
+          "title": "Lab 4: Basic Logic Exercises",
+          "snippet": "30 · 1 · NO and NC contacts"
+        },
+        {
+          "title": "Lab 5: DOL Starter Program",
+          "snippet": "31 · 1 · Write start / stop rung"
+        },
+        {
+          "title": "Lab 6: Forward / Reverse Control",
+          "snippet": "32 · 1 · Write two rungs"
+        },
+        {
+          "title": "Troubleshooting Checklist",
+          "snippet": "33 · Symptom · Likely Cause"
+        },
+        {
+          "title": "Review Questions",
+          "snippet": "34 · Name the four steps of the scan cycle · What is the difference between NO and NC?"
+        },
+        {
+          "title": "Day 1 Key Takeaways",
+          "snippet": "1 · Know the four levels of the automation hierarchy · 2"
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "filename": "Day2_Timers_Counters_and_Analog_Scaling.pptx",
+      "slide_count": 38,
+      "slides": [
+        {
+          "title": "Process Timing, Counting & Analog Signal Scaling",
+          "snippet": "Focus: Advanced Instructions & Analog Handling · Morning theory  ·  Afternoon hands-on lab"
+        },
+        {
+          "title": "Today's Plan",
+          "snippet": "2 · 1 · PLC Basics"
+        },
+        {
+          "title": "Part 1: Theory",
+          "snippet": "Timers, counters, edge detection, analog signals and scaling"
+        },
+        {
+          "title": "IEC Timers in TIA Portal",
+          "snippet": "4 · Found under Instructions > Basic > Timers · Each timer call needs an instance DB"
+        },
+        {
+          "title": "Timers: TON, TOF, TP",
+          "snippet": "5 · 1 · TON (On-Delay)"
+        },
+        {
+          "title": "Timer Block Parameters",
+          "snippet": "6 · Pin · Direction"
+        },
+        {
+          "title": "TON Timing Diagram",
+          "snippet": "7 · PT · IN"
+        },
+        {
+          "title": "TOF Timing Diagram",
+          "snippet": "8 · PT · IN"
+        },
+        {
+          "title": "TP Pulse Timing Diagram",
+          "snippet": "9 · PT · IN"
+        },
+        {
+          "title": "Where Timers Are Used",
+          "snippet": "10 · Delay motor starts to limit inrush · Sequence conveyors one after another"
+        },
+        {
+          "title": "Counters: CTU, CTD, CTUD",
+          "snippet": "11 · 1 · CTU (Count Up)"
+        },
+        {
+          "title": "Counter Block Parameters",
+          "snippet": "12 · Pin · Meaning"
+        },
+        {
+          "title": "Counter Behaviour",
+          "snippet": "13 · Counts on each rising edge of CU · CV is stored in the instance DB"
+        },
+        {
+          "title": "Edge Detection: R_TRIG / F_TRIG",
+          "snippet": "14 · R_TRIG detects a rising edge · F_TRIG detects a falling edge"
+        },
+        {
+          "title": "Analog Signal Types",
+          "snippet": "15 · 4–20 mA Current Loop · Immune to electrical noise"
+        },
+        {
+          "title": "Analog Resolution & Ranges",
+          "snippet": "16 · Module converts the signal to a 16-bit value · Nominal range is 0 – 27648 counts"
+        },
+        {
+          "title": "Analog Raw Values",
+          "snippet": "Signal · Raw Count · Meaning"
+        },
+        {
+          "title": "Analog Scaling Flow",
+          "snippet": "18 · 1 · Raw Counts"
+        },
+        {
+          "title": "NORM_X & SCALE_X Instructions",
+          "snippet": "19 · NORM_X: (VALUE − MIN) / (MAX − MIN) · Output is a Real from 0.0 to 1.0"
+        },
+        {
+          "title": "Limit Comparison",
+          "snippet": "20 · 1 · Compare (>=, <=)"
+        },
+        {
+          "title": "Level Transmitter Example",
+          "snippet": "21 · Transmitter measures 0–100 % tank level · 4–20 mA signal enters the analog input"
+        },
+        {
+          "title": "Part 2: Programming in TIA Portal",
+          "snippet": "Complete conveyor, batching and analog program built in Main [OB1]"
+        },
+        {
+          "title": "Project Setup in TIA Portal",
+          "snippet": "23 · Create a new project and name it · Add the lab CPU as a new device"
+        },
+        {
+          "title": "PLC Tags: Inputs & Outputs",
+          "snippet": "24 · Siemens  |  TIA Portal  -  Day2_Conveyor_Batch · Project tree"
+        },
+        {
+          "title": "PLC Tags: Memory & Analog",
+          "snippet": "25 · Siemens  |  TIA Portal  -  Day2_Conveyor_Batch · Project tree"
+        },
+        {
+          "title": "Main [OB1]: Networks 1–2",
+          "snippet": "26 · Siemens  |  TIA Portal  -  Day2_Conveyor_Batch · Project tree"
+        },
+        {
+          "title": "Main [OB1]: Networks 3–4",
+          "snippet": "27 · Siemens  |  TIA Portal  -  Day2_Conveyor_Batch · Project tree"
+        },
+        {
+          "title": "Main [OB1]: Networks 5–6",
+          "snippet": "28 · Siemens  |  TIA Portal  -  Day2_Conveyor_Batch · Project tree"
+        },
+        {
+          "title": "Main [OB1]: Network 7 – NORM_X",
+          "snippet": "29 · Siemens  |  TIA Portal  -  Day2_Conveyor_Batch · Project tree"
+        },
+        {
+          "title": "Main [OB1]: Network 8 – SCALE_X",
+          "snippet": "30 · Siemens  |  TIA Portal  -  Day2_Conveyor_Batch · Project tree"
+        },
+        {
+          "title": "Main [OB1]: Networks 9–10",
+          "snippet": "31 · Siemens  |  TIA Portal  -  Day2_Conveyor_Batch · Project tree"
+        },
+        {
+          "title": "Complete OB1 Program Overview",
+          "snippet": "32 · Net · Function"
+        },
+        {
+          "title": "Online Monitoring of Networks 3–4",
+          "snippet": "33 · Siemens  |  TIA Portal  -  Day2_Conveyor_Batch · Project tree"
+        },
+        {
+          "title": "Lab 1: Download & Run",
+          "snippet": "34 · 1 · Compile the project"
+        },
+        {
+          "title": "Lab 2: Test the Program",
+          "snippet": "35 · 1 · Test the sequence"
+        },
+        {
+          "title": "Troubleshooting Checklist",
+          "snippet": "36 · Symptom · Likely Cause"
+        },
+        {
+          "title": "Review Questions",
+          "snippet": "37 · Differentiate TON, TOF and TP · Why does a counter need an edge?"
+        },
+        {
+          "title": "Day 2 Key Takeaways",
+          "snippet": "1 · Choose TON, TOF or TP by the behaviour you need · 2"
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "filename": "Day3_SCADA_Architecture_and_HMI_Design.pptx",
+      "slide_count": 45,
+      "slides": [
+        {
+          "title": "SCADA Architecture & HMI Design",
+          "snippet": "Focus: SCADA Architecture & GUI Design · Morning theory  ·  Afternoon hands-on lab"
+        },
+        {
+          "title": "Today's Plan",
+          "snippet": "2 · 1 · PLC Basics"
+        },
+        {
+          "title": "Part 1: Theory",
+          "snippet": "SCADA vs. HMI vs. DCS, architecture, tags, ISA-101 design, alarms and security"
+        },
+        {
+          "title": "SCADA, HMI or DCS?",
+          "snippet": "4 · 1 · HMI"
+        },
+        {
+          "title": "System Comparison",
+          "snippet": "3 · Feature · HMI"
+        },
+        {
+          "title": "SCADA Architecture",
+          "snippet": "6 · 1 · Field / RTU"
+        },
+        {
+          "title": "Client-Server Architecture",
+          "snippet": "7 · Server holds tags, alarms and the archive · Clients view live data over the network"
+        },
+        {
+          "title": "SCADA Software Layers",
+          "snippet": "8 · 1 · Data Acquisition"
+        },
+        {
+          "title": "Tag Database Structures",
+          "snippet": "9 · 1 · Internal Memory Tags"
+        },
+        {
+          "title": "Tag Types Compared",
+          "snippet": "Tag Type · Source · Example"
+        },
+        {
+          "title": "ISA-101 Design Principles",
+          "snippet": "11 · Traditional Screens · Bright colours everywhere"
+        },
+        {
+          "title": "ISA-101 Colour Rules",
+          "snippet": "12 · Grey background lowers eye strain · Colour is reserved for abnormal states"
+        },
+        {
+          "title": "Screen Hierarchy",
+          "snippet": "13 · Level 1: plant overview · Level 2: area or unit screens"
+        },
+        {
+          "title": "Alarm Design Basics",
+          "snippet": "14 · 1 · Priority"
+        },
+        {
+          "title": "Security & User Roles",
+          "snippet": "15 · Operator: run and acknowledge · Supervisor: change setpoints"
+        },
+        {
+          "title": "Part 2: PLC & HMI Programming in TIA Portal",
+          "snippet": "Tank & pump station with HMI_DB, ladder logic in Main [OB1] and a mimic screen"
+        },
+        {
+          "title": "Project: Tank & Pump Station",
+          "snippet": "17 · Level read by a 4–20 mA transmitter · Pump starts from the panel or the HMI"
+        },
+        {
+          "title": "Program Structure",
+          "snippet": "18 · 1 · Field I/O"
+        },
+        {
+          "title": "PLC Tags: I/O & Memory",
+          "snippet": "19 · Siemens  |  TIA Portal  -  Day3_Tank_HMI · Project tree"
+        },
+        {
+          "title": "HMI_DB [DB1]: Process Values",
+          "snippet": "20 · Siemens  |  TIA Portal  -  Day3_Tank_HMI · Project tree"
+        },
+        {
+          "title": "HMI_DB [DB1]: Commands & Status",
+          "snippet": "21 · Siemens  |  TIA Portal  -  Day3_Tank_HMI · Project tree"
+        },
+        {
+          "title": "Main [OB1]: Networks 1–2",
+          "snippet": "22 · Siemens  |  TIA Portal  -  Day3_Tank_HMI · Project tree"
+        },
+        {
+          "title": "Main [OB1]: Network 3",
+          "snippet": "23 · Siemens  |  TIA Portal  -  Day3_Tank_HMI · Project tree"
+        },
+        {
+          "title": "Main [OB1]: Networks 4–5",
+          "snippet": "24 · Siemens  |  TIA Portal  -  Day3_Tank_HMI · Project tree"
+        },
+        {
+          "title": "Main [OB1]: Networks 6–7",
+          "snippet": "25 · Siemens  |  TIA Portal  -  Day3_Tank_HMI · Project tree"
+        },
+        {
+          "title": "Main [OB1]: Networks 8–9",
+          "snippet": "26 · Siemens  |  TIA Portal  -  Day3_Tank_HMI · Project tree"
+        },
+        {
+          "title": "Main [OB1]: Networks 10–11",
+          "snippet": "27 · Siemens  |  TIA Portal  -  Day3_Tank_HMI · Project tree"
+        },
+        {
+          "title": "Complete OB1 Program Overview",
+          "snippet": "28 · Net · Function"
+        },
+        {
+          "title": "Online Monitoring: Low Alarm",
+          "snippet": "29 · Siemens  |  TIA Portal  -  Day3_Tank_HMI · Project tree"
+        },
+        {
+          "title": "Part 3: HMI Screen Design",
+          "snippet": "Connection, HMI tags, mimic screen, animations, buttons and alarms"
+        },
+        {
+          "title": "PLC–HMI Connection",
+          "snippet": "31 · 1 · PLC_1"
+        },
+        {
+          "title": "HMI Tags Linked to HMI_DB",
+          "snippet": "32 · Siemens  |  TIA Portal  -  Day3_Tank_HMI · Project tree"
+        },
+        {
+          "title": "Mimic Screen: Static Objects",
+          "snippet": "33 · Siemens  |  TIA Portal  -  Day3_Tank_HMI · Project tree"
+        },
+        {
+          "title": "Animation: Tank Fill Level",
+          "snippet": "34 · Siemens  |  TIA Portal  -  Day3_Tank_HMI · Project tree"
+        },
+        {
+          "title": "Animation: Pump Status Colour",
+          "snippet": "35 · Siemens  |  TIA Portal  -  Day3_Tank_HMI · Project tree"
+        },
+        {
+          "title": "Buttons: Start, Stop & Ack",
+          "snippet": "36 · Siemens  |  TIA Portal  -  Day3_Tank_HMI · Project tree"
+        },
+        {
+          "title": "Alarm Display",
+          "snippet": "37 · Siemens  |  TIA Portal  -  Day3_Tank_HMI · Project tree"
+        },
+        {
+          "title": "ISA-101 Style Screen",
+          "snippet": "38 · Siemens  |  TIA Portal  -  Day3_Tank_HMI · Project tree"
+        },
+        {
+          "title": "Lab 1: Create Project & Tags",
+          "snippet": "39 · 1 · Create the project"
+        },
+        {
+          "title": "Lab 2: Program the PLC Logic",
+          "snippet": "40 · 1 · Create FC_Scale"
+        },
+        {
+          "title": "Lab 3: Build the HMI Screen",
+          "snippet": "41 · 1 · Create the HMI connection"
+        },
+        {
+          "title": "Lab 4: Test in Runtime",
+          "snippet": "42 · 1 · Start the runtime"
+        },
+        {
+          "title": "Troubleshooting Checklist",
+          "snippet": "43 · Symptom · Likely Cause"
+        },
+        {
+          "title": "Review Questions",
+          "snippet": "44 · How do HMI, SCADA and DCS differ? · Why use a data block for HMI data?"
+        },
+        {
+          "title": "Day 3 Key Takeaways",
+          "snippet": "1 · SCADA supervises, HMI operates, DCS runs the plant · 2"
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "filename": "Day4_Industrial_Networking_PLC_Ladder_SCADA.pptx",
+      "slide_count": 47,
+      "slides": [
+        {
+          "title": "Industrial Networking &",
+          "snippet": "PLC Ladder Logic · Detailed theory with practical  ·  PLC–SCADA integration · Day 4  ·  Sequential control, parts sorting, analog scaling"
+        },
+        {
+          "title": "Today's Roadmap",
+          "snippet": "1 · Industrial Networking · Automation pyramid, OSI, topologies"
+        },
+        {
+          "title": "Industrial Networking Theory",
+          "snippet": "How field devices, PLCs and SCADA exchange data: protocols, topologies and design rules · 1"
+        },
+        {
+          "title": "Where Networks Fit: the Automation Pyramid",
+          "snippet": "ERP / MES · L4  Enterprise · Orders, KPIs, reports"
+        },
+        {
+          "title": "The OSI Model in an Industrial Plant",
+          "snippet": "Layer · Name · Industrial examples"
+        },
+        {
+          "title": "Network Topologies",
+          "snippet": "Star · Every device to a central switch · A cable fault isolates one device"
+        },
+        {
+          "title": "Modbus RTU and Modbus TCP Frames",
+          "snippet": "Modbus RTU  (serial RS-485 / RS-232) · Slave address · 1 byte (1–247)"
+        },
+        {
+          "title": "Modbus Data Model and Function Codes",
+          "snippet": "Object · Size · Access"
+        },
+        {
+          "title": "PROFINET: Real-Time Ethernet for Field I/O",
+          "snippet": "IO Controller · PLC · IO Supervisor"
+        },
+        {
+          "title": "EtherNet/IP and CIP",
+          "snippet": "CIP: common object model · The same application layer is shared by EtherNet/IP, DeviceNet and ControlNet. Data is organised as classes, instances and attributes"
+        },
+        {
+          "title": "OPC UA: Secure, Vendor-Neutral Data Exchange",
+          "snippet": "SCADA · MES · Historian"
+        },
+        {
+          "title": "Protocol Comparison",
+          "snippet": "Modbus TCP · PROFINET · EtherNet/IP"
+        },
+        {
+          "title": "The Communication Path",
+          "snippet": "1 · PLC · Holds process data in memory"
+        },
+        {
+          "title": "Polling Rates and Data Consistency",
+          "snippet": "Scan classes · Class · Rate"
+        },
+        {
+          "title": "Network Design and Cybersecurity Basics",
+          "snippet": "Lab addressing plan  (255.255.255.0) · Device · IP address"
+        },
+        {
+          "title": "PLC Ladder Logic: Theory + Practical",
+          "snippet": "Scan cycle, symbols and fourteen worked ladder diagrams: sequential control, parts sorting, analog scaling and alarms · 2"
+        },
+        {
+          "title": "The PLC Scan Cycle",
+          "snippet": "1 · Read inputs · Physical inputs are copied into the input image table (%I)."
+        },
+        {
+          "title": "Ladder Logic Symbols",
+          "snippet": "Tag · NO contact · True when the bit is 1"
+        },
+        {
+          "title": "Basic Logic in Ladder: AND, NOT, OR",
+          "snippet": "NW1 AND · Sensor_A · %I0.0"
+        },
+        {
+          "title": "Practical 1: Start/Stop with Seal-In",
+          "snippet": "NW1 · Start_PB · %I0.0"
+        },
+        {
+          "title": "Practical 2: Set, Reset and Edge Detection",
+          "snippet": "NW1 · P · Open_PB"
+        },
+        {
+          "title": "Practical 3: Forward/Reverse Interlock",
+          "snippet": "NW1 · Fwd_PB · %I0.0"
+        },
+        {
+          "title": "Timers: TON, TOF and TP",
+          "snippet": "Type · Behaviour · Typical use"
+        },
+        {
+          "title": "Timer Timing Diagrams",
+          "snippet": "TON · PT = 3 · IN"
+        },
+        {
+          "title": "Sequential Control: 3-Stage Conveyor",
+          "snippet": "Conveyor 1 · Infeed · Conveyor 2"
+        },
+        {
+          "title": "Practical 4: Conveyor Run Latch (1 of 2)",
+          "snippet": "NW1 · Start_PB · %I0.0"
+        },
+        {
+          "title": "Practical 4: Cascading Timers (2 of 2)",
+          "snippet": "NW3 · Conv3_Motor · %Q0.2"
+        },
+        {
+          "title": "Practical 5: Two-Timer Flasher",
+          "snippet": "NW1 · Alarm_On · %M3.0"
+        },
+        {
+          "title": "Counters: CTU, CTD and CTUD",
+          "snippet": "Pin · Meaning · CU"
+        },
+        {
+          "title": "Parts-Sorting Station: Concept and I/O",
+          "snippet": "Prox_Part %I0.3 · Diverter · Batch bin"
+        },
+        {
+          "title": "Practical 6: Pulse Counting (1 of 2)",
+          "snippet": "NW1 · Conv3_Motor · %Q0.2"
+        },
+        {
+          "title": "Practical 6: Divert and Auto-Reset (2 of 2)",
+          "snippet": "NW3 · Batch_Full · %M2.1"
+        },
+        {
+          "title": "Analog Scaling: Raw Counts to Percent",
+          "snippet": "0 · 100 % · 50 %"
+        },
+        {
+          "title": "Practical 7: Level Transmitter Scaling",
+          "snippet": "NW1 · AlwaysTRUE · %M1.2"
+        },
+        {
+          "title": "Practical 8: High-Level Alarm with Hysteresis",
+          "snippet": "NW1 · >= · Level_Pct"
+        },
+        {
+          "title": "PLC–SCADA Integration Lab",
+          "snippet": "Command and status rungs, a heartbeat watchdog, a live OPC UA or Modbus TCP link, tag mapping and a bidirectional test · 3"
+        },
+        {
+          "title": "Practical 9: Start/Stop from Panel and SCADA",
+          "snippet": "NW1 · PB_Start · %I0.0"
+        },
+        {
+          "title": "Practical 9: Status Feedback and Handshake",
+          "snippet": "NW2 · Motor_Run · %Q0.0"
+        },
+        {
+          "title": "Practical 10: Heartbeat and Comm-Fail Watchdog",
+          "snippet": "NW5 · P · SCADA_HB"
+        },
+        {
+          "title": "Lab Architecture and Addressing",
+          "snippet": "S7-1200 PLC · 192.168.0.1 · OPC UA server  :4840"
+        },
+        {
+          "title": "Lab Step 1: Enable the PLC Server",
+          "snippet": "Modbus TCP  (MB_SERVER) · 1 · Add MB_SERVER to OB1 with its instance DB"
+        },
+        {
+          "title": "Lab Step 2: Tag Dictionary and Address Map",
+          "snippet": "SCADA tag · PLC address · Type"
+        },
+        {
+          "title": "Lab Step 3: Build the SCADA Screen",
+          "snippet": "62.0 % · Tank 1 · P1"
+        },
+        {
+          "title": "Lab Step 4: Bidirectional Test Checklist",
+          "snippet": "# · Test · Action"
+        },
+        {
+          "title": "Troubleshooting Checklist",
+          "snippet": "Symptom · Likely cause · First check"
+        },
+        {
+          "title": "Practice Exercises",
+          "snippet": "1 · Second pump · Add a second motor with its own seal-in and alternate the lead pump each start."
+        },
+        {
+          "title": "Day 4 Key Takeaways",
+          "snippet": "1 · Match the protocol to the job: Modbus for simple links, PROFINET for field I/O, OPC UA for PLC to SCADA · 2"
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "filename": "Day4_Networking_and_PLC_SCADA_Integration.pptx",
+      "slide_count": 7,
+      "slides": [
+        {
+          "title": "Industrial Networking & Live System Integration",
+          "snippet": "Focus: PLC–SCADA Integration & Comms · Morning theory  ·  Afternoon hands-on lab"
+        },
+        {
+          "title": "Today's Plan",
+          "snippet": "1 · PLC Basics · 2"
+        },
+        {
+          "title": "Industrial Protocols",
+          "snippet": "1 · Modbus TCP/RTU · Simple, open, widely supported"
+        },
+        {
+          "title": "Communication Path",
+          "snippet": "1 · PLC · Holds process data in memory"
+        },
+        {
+          "title": "Polling Rates & Reliability",
+          "snippet": "Faster Polling · Fresher data on screen · Higher network and CPU load"
+        },
+        {
+          "title": "Afternoon Lab Session",
+          "snippet": "1 · Establish the link · Connect PLC and SCADA via OPC UA or Modbus TCP."
+        },
+        {
+          "title": "Day 4 Key Takeaways",
+          "snippet": "1 · OPC UA and Modbus TCP link PLCs to SCADA · 2"
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "filename": "Day5_Alarms_Trending_Capstone_PLC_SCADA.pptx",
+      "slide_count": 63,
+      "slides": [
+        {
+          "title": "Alarms, Trending &",
+          "snippet": "Integrated Capstone · Day 5  ·  Alarm management, historian and trends, diagnostics · Capstone: Automated Tank Level & Pump Control station"
+        },
+        {
+          "title": "Today's Roadmap",
+          "snippet": "1 · Alarm Management · ISA-18.2 lifecycle and states"
+        },
+        {
+          "title": "Five Days, One System",
+          "snippet": "Day · What we learned · Where it appears in the capstone"
+        },
+        {
+          "title": "Alarm Management (ISA-18.2)",
+          "snippet": "Why alarms matter, the lifecycle and states, limits and deadbands, acknowledge logic, trips and the SCADA banner · 1"
+        },
+        {
+          "title": "Why Alarm Management Matters",
+          "snippet": "≈ 1 per 10 min · average alarm rate that an operator can manage · > 10 in 10 min"
+        },
+        {
+          "title": "The ISA-18.2 Alarm Management Lifecycle",
+          "snippet": "A · Philosophy · Rules for how alarms are defined and managed"
+        },
+        {
+          "title": "Alarm States: Unacknowledged to Normal",
+          "snippet": "Normal · No alarm · Active, unacknowledged"
+        },
+        {
+          "title": "Alarm Limits: LL, L, H and HH",
+          "snippet": "HH 90 % · H 80 % · L 20 %"
+        },
+        {
+          "title": "Deadband and On-Delay: Stopping Chatter",
+          "snippet": "No deadband · Clear = set point · Limit"
+        },
+        {
+          "title": "Characteristics of a Good Alarm",
+          "snippet": "1 · Relevant · Needed for safe or efficient operation"
+        },
+        {
+          "title": "Priority Classes and Capstone Mapping",
+          "snippet": "Typical priority classes · Priority · Response"
+        },
+        {
+          "title": "Practical: Alarm Rationalization Sheet",
+          "snippet": "Tag · Limit · Deadband"
+        },
+        {
+          "title": "Practical 11: High-Side Alarms (1 of 2)",
+          "snippet": "NW1 · >= · Level_Pct"
+        },
+        {
+          "title": "Practical 11: Low-Side Alarms (2 of 2)",
+          "snippet": "NW5 · <= · Level_Pct"
+        },
+        {
+          "title": "Practical 12: Reusable Alarm Function Block",
+          "snippet": "NW1 · AlwaysTRUE · %M1.2"
+        },
+        {
+          "title": "Practical 13: Acknowledge Logic (1 of 2)",
+          "snippet": "NW1 · P · Alm_H"
+        },
+        {
+          "title": "Practical 13: Lamp and Horn (2 of 2)",
+          "snippet": "NW4 · Unack_H · %M11.1"
+        },
+        {
+          "title": "Practical 14: HH Trip and LL Pump Protection",
+          "snippet": "NW1 · Alm_HH · %M10.0"
+        },
+        {
+          "title": "Alarm Word and SCADA Alarm Tags",
+          "snippet": "Bit · Alarm tag · Meaning"
+        },
+        {
+          "title": "SCADA Alarm Banner and Alarm Summary",
+          "snippet": "ACTIVE 2   UNACK 1 · 14:32:08  LAH-101  Tank level HIGH  82.4 % · Time"
+        },
+        {
+          "title": "Event Log and Alarm KPIs",
+          "snippet": "Time · Type · Source"
+        },
+        {
+          "title": "Trending & Historian",
+          "snippet": "Real-time and historical data, logging methods and storage sizing, trend chart design, log triggers and run-hour counting · 2"
+        },
+        {
+          "title": "Real-Time vs Historical Data",
+          "snippet": "Real-time trend · Historical trend · Data source"
+        },
+        {
+          "title": "How Historical Data Is Collected",
+          "snippet": "1 · PLC · Holds the process values and time base"
+        },
+        {
+          "title": "Logging Methods and Storage Sizing",
+          "snippet": "Method · How it works · Use for"
+        },
+        {
+          "title": "Designing a Trend Chart",
+          "snippet": "HH · H · 0"
+        },
+        {
+          "title": "Practical: Configure Logging and the Trend",
+          "snippet": "Tag · Method · Setting"
+        },
+        {
+          "title": "Practical 15: Cyclic and Event Log Triggers",
+          "snippet": "NW1 · Log_Pulse · %M14.0"
+        },
+        {
+          "title": "Practical 16: Pump Run-Hours and Start Counter",
+          "snippet": "NW1 · Pump_Run · %Q0.1"
+        },
+        {
+          "title": "Diagnostics & Fault Handling",
+          "snippet": "Find faults layer by layer, read quality codes, detect sensor faults in the PLC, latch faults and put the station in a safe state · 3"
+        },
+        {
+          "title": "Layered Diagnostics: Work from the Bottom Up",
+          "snippet": "5 · SCADA / HMI · Tag quality, alarm banner, event log, trend gaps"
+        },
+        {
+          "title": "Tag Quality and Status Codes",
+          "snippet": "OPC UA status codes · Class / name · Code"
+        },
+        {
+          "title": "Detecting Analog Sensor Faults",
+          "snippet": "Underflow · Undershoot · Nominal 0–27648"
+        },
+        {
+          "title": "Practical 17: Sensor Fault Detection",
+          "snippet": "NW1 · < · Level_Raw"
+        },
+        {
+          "title": "Practical 18: Fault Latch and Safe State",
+          "snippet": "NW1 · <> · Fault_Word"
+        },
+        {
+          "title": "Troubleshooting Flow: No Data or Wrong Value",
+          "snippet": "1 · Does the PLC answer a ping? · No"
+        },
+        {
+          "title": "Fault Case Studies",
+          "snippet": "Symptom · Likely cause · Fix"
+        },
+        {
+          "title": "Capstone: Tank Level & Pump Control",
+          "snippet": "One complete station from sensor to screen: step sequencer, PID level control, alarms, trends, SCADA dashboard and commissioning · 4"
+        },
+        {
+          "title": "Capstone Brief: Automated Tank Station",
+          "snippet": "TANK · XV101 · FV101"
+        },
+        {
+          "title": "Capstone I/O List",
+          "snippet": "Inputs · Signal · Address"
+        },
+        {
+          "title": "Capstone Tag Dictionary (DB20)",
+          "snippet": "SCADA tag · PLC address · Type"
+        },
+        {
+          "title": "Batch Sequence: Step Diagram",
+          "snippet": "0 · IDLE · All closed, pump off"
+        },
+        {
+          "title": "Operating Modes and Interlocks",
+          "snippet": "Mode · Commanded by · Inlet valve FV101"
+        },
+        {
+          "title": "Practical 19: Step Sequencer (1 of 3)",
+          "snippet": "NW1 · == · Step"
+        },
+        {
+          "title": "Practical 19: Step Sequencer (2 of 3)",
+          "snippet": "NW4 · == · Step"
+        },
+        {
+          "title": "Practical 19: Step Outputs (3 of 3)",
+          "snippet": "NW6 · == · Step"
+        },
+        {
+          "title": "PID Control Basics",
+          "snippet": "Setpoint · Level_SP · Σ"
+        },
+        {
+          "title": "Tuning: What Kp and Ti Do",
+          "snippet": "50 · 60 · 70"
+        },
+        {
+          "title": "Practical 20: PID_Compact in a Cyclic OB",
+          "snippet": "NW1 · AlwaysTRUE · %M1.2"
+        },
+        {
+          "title": "Practical 21: Valve Command Selection",
+          "snippet": "NW1 · AlwaysTRUE · %M1.2"
+        },
+        {
+          "title": "Practical 21: Scaling the Valve Output",
+          "snippet": "NW4 · AlwaysTRUE · %M1.2"
+        },
+        {
+          "title": "Practical 22: Start Command and Mode Select",
+          "snippet": "NW1 · PB_Start · %I0.0"
+        },
+        {
+          "title": "Program Structure and Scan Order",
+          "snippet": "1 · Scale and check the level · NORM_X, SCALE_X, range test"
+        },
+        {
+          "title": "Capstone SCADA Dashboard",
+          "snippet": "TANK STATION     Mode: AUTO-BATCH · 14:32:08 · UNACK 1    14:32:08    LAH-101    Tank level HIGH    82.4 %"
+        },
+        {
+          "title": "Status, Command and Ack Words",
+          "snippet": "Status_Word  (read, 40009) · Bit · Meaning"
+        },
+        {
+          "title": "Dashboard Object Bindings",
+          "snippet": "Screen object · Tag or bit · Property"
+        },
+        {
+          "title": "Commissioning Test Plan",
+          "snippet": "# · Test · Action"
+        },
+        {
+          "title": "Fault Injection Challenges",
+          "snippet": "1 · LT101 wire break · Inject"
+        },
+        {
+          "title": "Capstone Assessment",
+          "snippet": "Criterion · Wt · Evidence"
+        },
+        {
+          "title": "Demonstration and Handover",
+          "snippet": "0–1 min · Power up and check communication · 1–4 min"
+        },
+        {
+          "title": "What You Can Now Do",
+          "snippet": "1 · Discrete logic · Day 1"
+        },
+        {
+          "title": "Key Takeaways and Next Steps",
+          "snippet": "1 · An alarm needs an action; limits, deadbands and priorities keep the list short · 2"
+        },
+        {
+          "title": "Training Complete: Thank You",
+          "snippet": "Five days from the first rung to a complete automated station. Keep building, keep testing and keep documenting."
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "filename": "Day5_Alarms_Trending_and_Capstone.pptx",
+      "slide_count": 9,
+      "slides": [
+        {
+          "title": "Alarms, Trending & Integrated Capstone Project",
+          "snippet": "Focus: Alarms, Trending & Capstone Project · Morning theory  ·  Afternoon hands-on lab"
+        },
+        {
+          "title": "Today's Plan",
+          "snippet": "1 · PLC Basics · 2"
+        },
+        {
+          "title": "ISA-18.2 Alarm Lifecycle",
+          "snippet": "1 · Activate · Process value crosses a limit"
+        },
+        {
+          "title": "Alarm Priority Levels",
+          "snippet": "1 · Low-Low · Critical low; act immediately"
+        },
+        {
+          "title": "Trending & Data Logging",
+          "snippet": "Real-Time Trends · Live view of current values · Spot process changes as they happen"
+        },
+        {
+          "title": "Diagnostics & Fault Handling",
+          "snippet": "1 · Check the Link · Confirm driver and communication status"
+        },
+        {
+          "title": "Afternoon Lab Session",
+          "snippet": "1 · Alarm banners · Configure alarms with acknowledgment logic."
+        },
+        {
+          "title": "Capstone Project Overview",
+          "snippet": "1 · PLC Logic · Sequencing and pump control"
+        },
+        {
+          "title": "Course Wrap-Up",
+          "snippet": "1 · PLC logic, analog scaling and SCADA work as one system · 2"
+        }
+      ]
+    }
+  ],
+  "opcua_tags": [
+    {
+      "node_id": "ns=3;s=\"Clock_0.5Hz\"",
+      "name": "Clock_0.5Hz",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"Clock_0.625Hz\"",
+      "name": "Clock_0.625Hz",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"Clock_1.25Hz\"",
+      "name": "Clock_1.25Hz",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"Clock_2.5Hz\"",
+      "name": "Clock_2.5Hz",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"Derivative Time\"",
+      "name": "Derivative Time",
+      "data_type": "TIME"
+    },
+    {
+      "node_id": "ns=3;s=\"Intergral Time\"",
+      "name": "Intergral Time",
+      "data_type": "TIME"
+    },
+    {
+      "node_id": "ns=3;s=\"AI_0_Value\"",
+      "name": "AI_0_Value",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"AI_1_Value\"",
+      "name": "AI_1_Value",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"AI_2_Value\"",
+      "name": "AI_2_Value",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"AlwaysFALSE\"",
+      "name": "AlwaysFALSE",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"AlwaysTRUE\"",
+      "name": "AlwaysTRUE",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"AQ_0_Value\"",
+      "name": "AQ_0_Value",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"AQ_0_Value_Out\"",
+      "name": "AQ_0_Value_Out",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"AQ_1_Value\"",
+      "name": "AQ_1_Value",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"AQ_1_Value_Out\"",
+      "name": "AQ_1_Value_Out",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"b_CV1_Open_Man\"",
+      "name": "b_CV1_Open_Man",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"b_Drain_Tank_1\"",
+      "name": "b_Drain_Tank_1",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"b_Drain_Tank_2\"",
+      "name": "b_Drain_Tank_2",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"b_Filling_Tank_1_Over\"",
+      "name": "b_Filling_Tank_1_Over",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"b_Filling_Tank_2_Over\"",
+      "name": "b_Filling_Tank_2_Over",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"b_Flow_PID_On\"",
+      "name": "b_Flow_PID_On",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"b_Pump_On_Auto\"",
+      "name": "b_Pump_On_Auto",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"b_Pump_On_Man\"",
+      "name": "b_Pump_On_Man",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"b_SSR_On_Man\"",
+      "name": "b_SSR_On_Man",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"b_Start_Filling_Tank_1_Auto\"",
+      "name": "b_Start_Filling_Tank_1_Auto",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"b_Start_Filling_Tank_1_Man\"",
+      "name": "b_Start_Filling_Tank_1_Man",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"b_Start_Filling_Tank_2_Auto\"",
+      "name": "b_Start_Filling_Tank_2_Auto",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"b_Start_Filling_Tank_2_Man\"",
+      "name": "b_Start_Filling_Tank_2_Man",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"b_Start_Flow_PID\"",
+      "name": "b_Start_Flow_PID",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"b_Start_Temp_control\"",
+      "name": "b_Start_Temp_control",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"b_Stat_Temp_PID\"",
+      "name": "b_Stat_Temp_PID",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"b_Stop_filling_Tank_1\"",
+      "name": "b_Stop_filling_Tank_1",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"b_Stop_Filling_Tank_2\"",
+      "name": "b_Stop_Filling_Tank_2",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"b_Stop_Temp_Control\"",
+      "name": "b_Stop_Temp_Control",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"b_SV1_On_Auto\"",
+      "name": "b_SV1_On_Auto",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"b_SV1_On_Man\"",
+      "name": "b_SV1_On_Man",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"b_SV2_On_Auto\"",
+      "name": "b_SV2_On_Auto",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"b_SV2_On_Man\"",
+      "name": "b_SV2_On_Man",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"b_SV3_On_Auto\"",
+      "name": "b_SV3_On_Auto",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"b_SV3_On_Man\"",
+      "name": "b_SV3_On_Man",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"b_SV4_On_Auto\"",
+      "name": "b_SV4_On_Auto",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"b_SV4_On_Man\"",
+      "name": "b_SV4_On_Man",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"b_System_Healthy\"",
+      "name": "b_System_Healthy",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"b_Tank_1_Fill_On_Auto\"",
+      "name": "b_Tank_1_Fill_On_Auto",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"b_Tank_2_Fill_On_Auto\"",
+      "name": "b_Tank_2_Fill_On_Auto",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"b_Tank_Fill_1_On_Man\"",
+      "name": "b_Tank_Fill_1_On_Man",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"b_Tank_Fill_2_On_Man\"",
+      "name": "b_Tank_Fill_2_On_Man",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"Clock_10Hz\"",
+      "name": "Clock_10Hz",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"Clock_1Hz\"",
+      "name": "Clock_1Hz",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"Clock_2Hz\"",
+      "name": "Clock_2Hz",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"Clock_5Hz\"",
+      "name": "Clock_5Hz",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"Clock_Byte\"",
+      "name": "Clock_Byte",
+      "data_type": "BYTE"
+    },
+    {
+      "node_id": "ns=3;s=\"DI_Emergency_Stop\"",
+      "name": "DI_Emergency_Stop",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"DI_Flt_Reset\"",
+      "name": "DI_Flt_Reset",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"DI_High_Limit_Tank_1\"",
+      "name": "DI_High_Limit_Tank_1",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"DI_High_Limit_Tank_2\"",
+      "name": "DI_High_Limit_Tank_2",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"DI_High_Limit_Tank_3\"",
+      "name": "DI_High_Limit_Tank_3",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"DI_Low_Limit_Tank_1\"",
+      "name": "DI_Low_Limit_Tank_1",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"DI_Low_Limit_Tank_2\"",
+      "name": "DI_Low_Limit_Tank_2",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"DI_Low_Limit_Tank_3\"",
+      "name": "DI_Low_Limit_Tank_3",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"DI_MV3_On\"",
+      "name": "DI_MV3_On",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"DI_Pump_Ready\"",
+      "name": "DI_Pump_Ready",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"DiagStatusUpdate\"",
+      "name": "DiagStatusUpdate",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"DO_Pump_On\"",
+      "name": "DO_Pump_On",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"DO_SV1_On\"",
+      "name": "DO_SV1_On",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"DO_SV2_On\"",
+      "name": "DO_SV2_On",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"DO_SV3_On\"",
+      "name": "DO_SV3_On",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"DO_SV4_On\"",
+      "name": "DO_SV4_On",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"FirstScan\"",
+      "name": "FirstScan",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"Flow_PID_Out\"",
+      "name": "Flow_PID_Out",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Flow_Value\"",
+      "name": "Flow_Value",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Gain\"",
+      "name": "Gain",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Level_Value\"",
+      "name": "Level_Value",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"System_Byte\"",
+      "name": "System_Byte",
+      "data_type": "BYTE"
+    },
+    {
+      "node_id": "ns=3;s=\"Tag_1\"",
+      "name": "Tag_1",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"Tag_10\"",
+      "name": "Tag_10",
+      "data_type": "TIME"
+    },
+    {
+      "node_id": "ns=3;s=\"Tag_2\"",
+      "name": "Tag_2",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"Tag_3\"",
+      "name": "Tag_3",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"Tag_4\"",
+      "name": "Tag_4",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"Tag_5\"",
+      "name": "Tag_5",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"Tag_6\"",
+      "name": "Tag_6",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"Tag_7\"",
+      "name": "Tag_7",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"Tag_8\"",
+      "name": "Tag_8",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"Tag_9\"",
+      "name": "Tag_9",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Temp_PID_Out\"",
+      "name": "Temp_PID_Out",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Temp_Value\"",
+      "name": "Temp_Value",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Common_Settings\".\"Flow_AI_Low_Lim\"",
+      "name": "Flow_AI_Low_Lim",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"Common_Settings\".\"Flow_AI_High_Lim\"",
+      "name": "Flow_AI_High_Lim",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"Common_Settings\".\"Temp_AI_Low_Lim\"",
+      "name": "Temp_AI_Low_Lim",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"Common_Settings\".\"Temp_AI_High_Lim\"",
+      "name": "Temp_AI_High_Lim",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"Common_Settings\".\"Flow_Out_Low_Lim\"",
+      "name": "Flow_Out_Low_Lim",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Common_Settings\".\"Flow_Out_High_Lim\"",
+      "name": "Flow_Out_High_Lim",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Common_Settings\".\"Temp_Out_Low_Lim\"",
+      "name": "Temp_Out_Low_Lim",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Common_Settings\".\"Temp_Out_High_Lim\"",
+      "name": "Temp_Out_High_Lim",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Common_Settings\".\"Fill_Tank_Selection\"",
+      "name": "Fill_Tank_Selection",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"Common_Settings\".\"Level_AI_Low_Lim\"",
+      "name": "Level_AI_Low_Lim",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"Common_Settings\".\"Level_AI_High_Lim\"",
+      "name": "Level_AI_High_Lim",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"Common_Settings\".\"Level_Out_Low_Lim\"",
+      "name": "Level_Out_Low_Lim",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Common_Settings\".\"Level_Out_High_Lim\"",
+      "name": "Level_Out_High_Lim",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Common_Settings\".\"Manual_Valve_Opening\"",
+      "name": "Manual_Valve_Opening",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Flow_PID_Settings\".\"P_Gain\"",
+      "name": "P_Gain",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Flow_PID_Settings\".\"D_Time\"",
+      "name": "D_Time",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Flow_PID_Settings\".\"I_Time\"",
+      "name": "I_Time",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Flow_PID_Settings\".\"Cycle_Time\"",
+      "name": "Cycle_Time",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Flow_PID_Settings\".\"Manual_Value\"",
+      "name": "Manual_Value",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Flow_PID_Settings\".\"Offset\"",
+      "name": "Offset",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Flow_PID_Settings\".\"Set_Point\"",
+      "name": "Set_Point",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Flow_PID_Settings\".\"Out_Limit_Low\"",
+      "name": "Out_Limit_Low",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Flow_PID_Settings\".\"Out_Limit_High\"",
+      "name": "Out_Limit_High",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Flow_PID_Settings\".\"Set_Mode\"",
+      "name": "Set_Mode",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"Flow_PID_Settings\".\"Flow_Low_Limit\"",
+      "name": "Flow_Low_Limit",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Flow_PID_Settings\".\"Flow_High_Limit\"",
+      "name": "Flow_High_Limit",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"IEC_Timer_0_DB\".PT",
+      "name": "PT",
+      "data_type": "TIME"
+    },
+    {
+      "node_id": "ns=3;s=\"IEC_Timer_0_DB\".ET",
+      "name": "ET",
+      "data_type": "TIME"
+    },
+    {
+      "node_id": "ns=3;s=\"IEC_Timer_0_DB\".IN",
+      "name": "IN",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"IEC_Timer_0_DB\".Q",
+      "name": "Q",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"IEC_Timer_1_DB\".PT",
+      "name": "PT",
+      "data_type": "TIME"
+    },
+    {
+      "node_id": "ns=3;s=\"IEC_Timer_1_DB\".ET",
+      "name": "ET",
+      "data_type": "TIME"
+    },
+    {
+      "node_id": "ns=3;s=\"IEC_Timer_1_DB\".IN",
+      "name": "IN",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"IEC_Timer_1_DB\".Q",
+      "name": "Q",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"IEC_Timer_2_DB\".PT",
+      "name": "PT",
+      "data_type": "TIME"
+    },
+    {
+      "node_id": "ns=3;s=\"IEC_Timer_2_DB\".ET",
+      "name": "ET",
+      "data_type": "TIME"
+    },
+    {
+      "node_id": "ns=3;s=\"IEC_Timer_2_DB\".IN",
+      "name": "IN",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"IEC_Timer_2_DB\".Q",
+      "name": "Q",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".Setpoint",
+      "name": "Setpoint",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".Input",
+      "name": "Input",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".Input_PER",
+      "name": "Input_PER",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".Disturbance",
+      "name": "Disturbance",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".ManualEnable",
+      "name": "ManualEnable",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".ManualValue",
+      "name": "ManualValue",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".ErrorAck",
+      "name": "ErrorAck",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".Reset",
+      "name": "Reset",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".ModeActivate",
+      "name": "ModeActivate",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".ScaledInput",
+      "name": "ScaledInput",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".Output",
+      "name": "Output",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".Output_PER",
+      "name": "Output_PER",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".Output_PWM",
+      "name": "Output_PWM",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".SetpointLimit_H",
+      "name": "SetpointLimit_H",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".SetpointLimit_L",
+      "name": "SetpointLimit_L",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".InputWarning_H",
+      "name": "InputWarning_H",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".InputWarning_L",
+      "name": "InputWarning_L",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".State",
+      "name": "State",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".Error",
+      "name": "Error",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".ErrorBits",
+      "name": "ErrorBits",
+      "data_type": "DWORD"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".Mode",
+      "name": "Mode",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".InternalVersion",
+      "name": "InternalVersion",
+      "data_type": "DWORD"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".IntegralResetMode",
+      "name": "IntegralResetMode",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".OverwriteInitialOutputValue",
+      "name": "OverwriteInitialOutputValue",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".RunModeByStartup",
+      "name": "RunModeByStartup",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".LoadBackUp",
+      "name": "LoadBackUp",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".SetSubstituteOutput",
+      "name": "SetSubstituteOutput",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".PhysicalUnit",
+      "name": "PhysicalUnit",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".PhysicalQuantity",
+      "name": "PhysicalQuantity",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".ActivateRecoverMode",
+      "name": "ActivateRecoverMode",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".Warning",
+      "name": "Warning",
+      "data_type": "DWORD"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".WarningInternal",
+      "name": "WarningInternal",
+      "data_type": "DWORD"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".Progress",
+      "name": "Progress",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".CurrentSetpoint",
+      "name": "CurrentSetpoint",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".CancelTuningLevel",
+      "name": "CancelTuningLevel",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".SubstituteOutput",
+      "name": "SubstituteOutput",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".Config",
+      "name": "Config",
+      "data_type": "ns=3;s=DT_PID_CompactConfig"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".Config.InputPerOn",
+      "name": "InputPerOn",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".Config.InvertControl",
+      "name": "InvertControl",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".Config.InputUpperLimit",
+      "name": "InputUpperLimit",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".Config.InputLowerLimit",
+      "name": "InputLowerLimit",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".Config.InputUpperWarning",
+      "name": "InputUpperWarning",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".Config.InputLowerWarning",
+      "name": "InputLowerWarning",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".Config.OutputUpperLimit",
+      "name": "OutputUpperLimit",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".Config.OutputLowerLimit",
+      "name": "OutputLowerLimit",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".Config.SetpointUpperLimit",
+      "name": "SetpointUpperLimit",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".Config.SetpointLowerLimit",
+      "name": "SetpointLowerLimit",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".Config.MinimumOnTime",
+      "name": "MinimumOnTime",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".Config.MinimumOffTime",
+      "name": "MinimumOffTime",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".Config.InputScaling",
+      "name": "InputScaling",
+      "data_type": "ns=3;s=DT_PID_Scaling"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".Config.InputScaling.UpperPointIn",
+      "name": "UpperPointIn",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".Config.InputScaling.LowerPointIn",
+      "name": "LowerPointIn",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".Config.InputScaling.UpperPointOut",
+      "name": "UpperPointOut",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".Config.InputScaling.LowerPointOut",
+      "name": "LowerPointOut",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".CycleTime",
+      "name": "CycleTime",
+      "data_type": "ns=3;s=DT_PID_CycleTime"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".CycleTime.StartEstimation",
+      "name": "StartEstimation",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".CycleTime.EnEstimation",
+      "name": "EnEstimation",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".CycleTime.EnMonitoring",
+      "name": "EnMonitoring",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".CycleTime.Value",
+      "name": "Value",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".CtrlParamsBackUp",
+      "name": "CtrlParamsBackUp",
+      "data_type": "ns=3;s=DT_PID_CompactControlParams"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".CtrlParamsBackUp.Gain",
+      "name": "Gain",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".CtrlParamsBackUp.Ti",
+      "name": "Ti",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".CtrlParamsBackUp.Td",
+      "name": "Td",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".CtrlParamsBackUp.TdFiltRatio",
+      "name": "TdFiltRatio",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".CtrlParamsBackUp.PWeighting",
+      "name": "PWeighting",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".CtrlParamsBackUp.DWeighting",
+      "name": "DWeighting",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".CtrlParamsBackUp.Cycle",
+      "name": "Cycle",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".PIDSelfTune",
+      "name": "PIDSelfTune",
+      "data_type": "ns=3;s=DT_PID_CompactSelfTune"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".PIDSelfTune.SUT",
+      "name": "SUT",
+      "data_type": "ns=3;s=DT_PID_Compact_SUT"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".PIDSelfTune.SUT.CalculateParams",
+      "name": "CalculateParams",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".PIDSelfTune.SUT.TuneRule",
+      "name": "TuneRule",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".PIDSelfTune.SUT.State",
+      "name": "State",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".PIDSelfTune.TIR",
+      "name": "TIR",
+      "data_type": "ns=3;s=DT_PID_Compact_TIR"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".PIDSelfTune.TIR.RunIn",
+      "name": "RunIn",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".PIDSelfTune.TIR.CalculateParams",
+      "name": "CalculateParams",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".PIDSelfTune.TIR.TuneRule",
+      "name": "TuneRule",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".PIDSelfTune.TIR.State",
+      "name": "State",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".PIDCtrl",
+      "name": "PIDCtrl",
+      "data_type": "ns=3;s=DT_PID_CompactControl"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".PIDCtrl.PIDInit",
+      "name": "PIDInit",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".PIDCtrl.IntegralSum",
+      "name": "IntegralSum",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".Retain",
+      "name": "Retain",
+      "data_type": "ns=3;s=DT_PID_CompactRetain"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".Retain.CtrlParams",
+      "name": "CtrlParams",
+      "data_type": "ns=3;s=DT_PID_CompactControlParams"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".Retain.CtrlParams.Gain",
+      "name": "Gain",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".Retain.CtrlParams.Ti",
+      "name": "Ti",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".Retain.CtrlParams.Td",
+      "name": "Td",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".Retain.CtrlParams.TdFiltRatio",
+      "name": "TdFiltRatio",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".Retain.CtrlParams.PWeighting",
+      "name": "PWeighting",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".Retain.CtrlParams.DWeighting",
+      "name": "DWeighting",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_1\".Retain.CtrlParams.Cycle",
+      "name": "Cycle",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".Setpoint",
+      "name": "Setpoint",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".Input",
+      "name": "Input",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".Input_PER",
+      "name": "Input_PER",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".Disturbance",
+      "name": "Disturbance",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".ManualEnable",
+      "name": "ManualEnable",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".ManualValue",
+      "name": "ManualValue",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".ErrorAck",
+      "name": "ErrorAck",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".Reset",
+      "name": "Reset",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".ModeActivate",
+      "name": "ModeActivate",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".ScaledInput",
+      "name": "ScaledInput",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".Output",
+      "name": "Output",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".Output_PER",
+      "name": "Output_PER",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".Output_PWM",
+      "name": "Output_PWM",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".SetpointLimit_H",
+      "name": "SetpointLimit_H",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".SetpointLimit_L",
+      "name": "SetpointLimit_L",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".InputWarning_H",
+      "name": "InputWarning_H",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".InputWarning_L",
+      "name": "InputWarning_L",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".State",
+      "name": "State",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".Error",
+      "name": "Error",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".ErrorBits",
+      "name": "ErrorBits",
+      "data_type": "DWORD"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".Mode",
+      "name": "Mode",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".InternalVersion",
+      "name": "InternalVersion",
+      "data_type": "DWORD"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".IntegralResetMode",
+      "name": "IntegralResetMode",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".OverwriteInitialOutputValue",
+      "name": "OverwriteInitialOutputValue",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".RunModeByStartup",
+      "name": "RunModeByStartup",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".LoadBackUp",
+      "name": "LoadBackUp",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".SetSubstituteOutput",
+      "name": "SetSubstituteOutput",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".PhysicalUnit",
+      "name": "PhysicalUnit",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".PhysicalQuantity",
+      "name": "PhysicalQuantity",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".ActivateRecoverMode",
+      "name": "ActivateRecoverMode",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".Warning",
+      "name": "Warning",
+      "data_type": "DWORD"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".WarningInternal",
+      "name": "WarningInternal",
+      "data_type": "DWORD"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".Progress",
+      "name": "Progress",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".CurrentSetpoint",
+      "name": "CurrentSetpoint",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".CancelTuningLevel",
+      "name": "CancelTuningLevel",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".SubstituteOutput",
+      "name": "SubstituteOutput",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".Config",
+      "name": "Config",
+      "data_type": "ns=3;s=DT_PID_CompactConfig"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".Config.InputPerOn",
+      "name": "InputPerOn",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".Config.InvertControl",
+      "name": "InvertControl",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".Config.InputUpperLimit",
+      "name": "InputUpperLimit",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".Config.InputLowerLimit",
+      "name": "InputLowerLimit",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".Config.InputUpperWarning",
+      "name": "InputUpperWarning",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".Config.InputLowerWarning",
+      "name": "InputLowerWarning",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".Config.OutputUpperLimit",
+      "name": "OutputUpperLimit",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".Config.OutputLowerLimit",
+      "name": "OutputLowerLimit",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".Config.SetpointUpperLimit",
+      "name": "SetpointUpperLimit",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".Config.SetpointLowerLimit",
+      "name": "SetpointLowerLimit",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".Config.MinimumOnTime",
+      "name": "MinimumOnTime",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".Config.MinimumOffTime",
+      "name": "MinimumOffTime",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".Config.InputScaling",
+      "name": "InputScaling",
+      "data_type": "ns=3;s=DT_PID_Scaling"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".Config.InputScaling.UpperPointIn",
+      "name": "UpperPointIn",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".Config.InputScaling.LowerPointIn",
+      "name": "LowerPointIn",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".Config.InputScaling.UpperPointOut",
+      "name": "UpperPointOut",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".Config.InputScaling.LowerPointOut",
+      "name": "LowerPointOut",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".CycleTime",
+      "name": "CycleTime",
+      "data_type": "ns=3;s=DT_PID_CycleTime"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".CycleTime.StartEstimation",
+      "name": "StartEstimation",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".CycleTime.EnEstimation",
+      "name": "EnEstimation",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".CycleTime.EnMonitoring",
+      "name": "EnMonitoring",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".CycleTime.Value",
+      "name": "Value",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".CtrlParamsBackUp",
+      "name": "CtrlParamsBackUp",
+      "data_type": "ns=3;s=DT_PID_CompactControlParams"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".CtrlParamsBackUp.Gain",
+      "name": "Gain",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".CtrlParamsBackUp.Ti",
+      "name": "Ti",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".CtrlParamsBackUp.Td",
+      "name": "Td",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".CtrlParamsBackUp.TdFiltRatio",
+      "name": "TdFiltRatio",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".CtrlParamsBackUp.PWeighting",
+      "name": "PWeighting",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".CtrlParamsBackUp.DWeighting",
+      "name": "DWeighting",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".CtrlParamsBackUp.Cycle",
+      "name": "Cycle",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".PIDSelfTune",
+      "name": "PIDSelfTune",
+      "data_type": "ns=3;s=DT_PID_CompactSelfTune"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".PIDSelfTune.SUT",
+      "name": "SUT",
+      "data_type": "ns=3;s=DT_PID_Compact_SUT"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".PIDSelfTune.SUT.CalculateParams",
+      "name": "CalculateParams",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".PIDSelfTune.SUT.TuneRule",
+      "name": "TuneRule",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".PIDSelfTune.SUT.State",
+      "name": "State",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".PIDSelfTune.TIR",
+      "name": "TIR",
+      "data_type": "ns=3;s=DT_PID_Compact_TIR"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".PIDSelfTune.TIR.RunIn",
+      "name": "RunIn",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".PIDSelfTune.TIR.CalculateParams",
+      "name": "CalculateParams",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".PIDSelfTune.TIR.TuneRule",
+      "name": "TuneRule",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".PIDSelfTune.TIR.State",
+      "name": "State",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".PIDCtrl",
+      "name": "PIDCtrl",
+      "data_type": "ns=3;s=DT_PID_CompactControl"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".PIDCtrl.PIDInit",
+      "name": "PIDInit",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".PIDCtrl.IntegralSum",
+      "name": "IntegralSum",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".Retain",
+      "name": "Retain",
+      "data_type": "ns=3;s=DT_PID_CompactRetain"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".Retain.CtrlParams",
+      "name": "CtrlParams",
+      "data_type": "ns=3;s=DT_PID_CompactControlParams"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".Retain.CtrlParams.Gain",
+      "name": "Gain",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".Retain.CtrlParams.Ti",
+      "name": "Ti",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".Retain.CtrlParams.Td",
+      "name": "Td",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".Retain.CtrlParams.TdFiltRatio",
+      "name": "TdFiltRatio",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".Retain.CtrlParams.PWeighting",
+      "name": "PWeighting",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".Retain.CtrlParams.DWeighting",
+      "name": "DWeighting",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"PID_Compact_2\".Retain.CtrlParams.Cycle",
+      "name": "Cycle",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".COM_RST",
+      "name": "COM_RST",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".MAN_ON",
+      "name": "MAN_ON",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".PVPER_ON",
+      "name": "PVPER_ON",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".P_SEL",
+      "name": "P_SEL",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".I_SEL",
+      "name": "I_SEL",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".INT_HOLD",
+      "name": "INT_HOLD",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".I_ITL_ON",
+      "name": "I_ITL_ON",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".D_SEL",
+      "name": "D_SEL",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".CYCLE",
+      "name": "CYCLE",
+      "data_type": "TIME"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".SP_INT",
+      "name": "SP_INT",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".PV_IN",
+      "name": "PV_IN",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".PV_PER",
+      "name": "PV_PER",
+      "data_type": "WORD"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".MAN",
+      "name": "MAN",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".GAIN",
+      "name": "GAIN",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".TI",
+      "name": "TI",
+      "data_type": "TIME"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".TD",
+      "name": "TD",
+      "data_type": "TIME"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".TM_LAG",
+      "name": "TM_LAG",
+      "data_type": "TIME"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".DEADB_W",
+      "name": "DEADB_W",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".LMN_HLM",
+      "name": "LMN_HLM",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".LMN_LLM",
+      "name": "LMN_LLM",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".PV_FAC",
+      "name": "PV_FAC",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".PV_OFF",
+      "name": "PV_OFF",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".LMN_FAC",
+      "name": "LMN_FAC",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".LMN_OFF",
+      "name": "LMN_OFF",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".I_ITLVAL",
+      "name": "I_ITLVAL",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".DISV",
+      "name": "DISV",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".LMN",
+      "name": "LMN",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".LMN_PER",
+      "name": "LMN_PER",
+      "data_type": "WORD"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".QLMN_HLM",
+      "name": "QLMN_HLM",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".QLMN_LLM",
+      "name": "QLMN_LLM",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".LMN_P",
+      "name": "LMN_P",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".LMN_I",
+      "name": "LMN_I",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".LMN_D",
+      "name": "LMN_D",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".PV",
+      "name": "PV",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".ER",
+      "name": "ER",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".sInvAlt",
+      "name": "sInvAlt",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".sIanteilAlt",
+      "name": "sIanteilAlt",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".sRestInt",
+      "name": "sRestInt",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".sRestDif",
+      "name": "sRestDif",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".sRueck",
+      "name": "sRueck",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".sLmn",
+      "name": "sLmn",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".sbArwHLmOn",
+      "name": "sbArwHLmOn",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".sbArwLLmOn",
+      "name": "sbArwLLmOn",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional\".sbILimOn",
+      "name": "sbILimOn",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".COM_RST",
+      "name": "COM_RST",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".MAN_ON",
+      "name": "MAN_ON",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".PVPER_ON",
+      "name": "PVPER_ON",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".P_SEL",
+      "name": "P_SEL",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".I_SEL",
+      "name": "I_SEL",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".INT_HOLD",
+      "name": "INT_HOLD",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".I_ITL_ON",
+      "name": "I_ITL_ON",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".D_SEL",
+      "name": "D_SEL",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".CYCLE",
+      "name": "CYCLE",
+      "data_type": "TIME"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".SP_INT",
+      "name": "SP_INT",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".PV_IN",
+      "name": "PV_IN",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".PV_PER",
+      "name": "PV_PER",
+      "data_type": "WORD"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".MAN",
+      "name": "MAN",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".GAIN",
+      "name": "GAIN",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".TI",
+      "name": "TI",
+      "data_type": "TIME"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".TD",
+      "name": "TD",
+      "data_type": "TIME"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".TM_LAG",
+      "name": "TM_LAG",
+      "data_type": "TIME"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".DEADB_W",
+      "name": "DEADB_W",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".LMN_HLM",
+      "name": "LMN_HLM",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".LMN_LLM",
+      "name": "LMN_LLM",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".PV_FAC",
+      "name": "PV_FAC",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".PV_OFF",
+      "name": "PV_OFF",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".LMN_FAC",
+      "name": "LMN_FAC",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".LMN_OFF",
+      "name": "LMN_OFF",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".I_ITLVAL",
+      "name": "I_ITLVAL",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".DISV",
+      "name": "DISV",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".LMN",
+      "name": "LMN",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".LMN_PER",
+      "name": "LMN_PER",
+      "data_type": "WORD"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".QLMN_HLM",
+      "name": "QLMN_HLM",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".QLMN_LLM",
+      "name": "QLMN_LLM",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".LMN_P",
+      "name": "LMN_P",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".LMN_I",
+      "name": "LMN_I",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".LMN_D",
+      "name": "LMN_D",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".PV",
+      "name": "PV",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".ER",
+      "name": "ER",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".sInvAlt",
+      "name": "sInvAlt",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".sIanteilAlt",
+      "name": "sIanteilAlt",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".sRestInt",
+      "name": "sRestInt",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".sRestDif",
+      "name": "sRestDif",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".sRueck",
+      "name": "sRueck",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".sLmn",
+      "name": "sLmn",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".sbArwHLmOn",
+      "name": "sbArwHLmOn",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".sbArwLLmOn",
+      "name": "sbArwLLmOn",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"proportional_1\".sbILimOn",
+      "name": "sbILimOn",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"Scaling_DB\".\"Enable\"",
+      "name": "Enable",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"Scaling_DB\".\"Input\"",
+      "name": "Input",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"Scaling_DB\".\"Input_Lim_Low\"",
+      "name": "Input_Lim_Low",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"Scaling_DB\".\"Input_Lim_High\"",
+      "name": "Input_Lim_High",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"Scaling_DB\".\"Out_Lim_Low\"",
+      "name": "Out_Lim_Low",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Scaling_DB\".\"Out_Lim_High\"",
+      "name": "Out_Lim_High",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Scaling_DB\".\"Output\"",
+      "name": "Output",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Scaling_DB_1\".\"Enable\"",
+      "name": "Enable",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"Scaling_DB_1\".\"Input\"",
+      "name": "Input",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"Scaling_DB_1\".\"Input_Lim_Low\"",
+      "name": "Input_Lim_Low",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"Scaling_DB_1\".\"Input_Lim_High\"",
+      "name": "Input_Lim_High",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"Scaling_DB_1\".\"Out_Lim_Low\"",
+      "name": "Out_Lim_Low",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Scaling_DB_1\".\"Out_Lim_High\"",
+      "name": "Out_Lim_High",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Scaling_DB_1\".\"Output\"",
+      "name": "Output",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Scaling_DB_2\".\"Enable\"",
+      "name": "Enable",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"Scaling_DB_2\".\"Input\"",
+      "name": "Input",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"Scaling_DB_2\".\"Input_Lim_Low\"",
+      "name": "Input_Lim_Low",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"Scaling_DB_2\".\"Input_Lim_High\"",
+      "name": "Input_Lim_High",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"Scaling_DB_2\".\"Out_Lim_Low\"",
+      "name": "Out_Lim_Low",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Scaling_DB_2\".\"Out_Lim_High\"",
+      "name": "Out_Lim_High",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Scaling_DB_2\".\"Output\"",
+      "name": "Output",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Scaling_DB_Flow\".\"Enable\"",
+      "name": "Enable",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"Scaling_DB_Flow\".\"Input\"",
+      "name": "Input",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"Scaling_DB_Flow\".\"Input_Lim_Low\"",
+      "name": "Input_Lim_Low",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"Scaling_DB_Flow\".\"Input_Lim_High\"",
+      "name": "Input_Lim_High",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"Scaling_DB_Flow\".\"Out_Lim_Low\"",
+      "name": "Out_Lim_Low",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Scaling_DB_Flow\".\"Out_Lim_High\"",
+      "name": "Out_Lim_High",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Scaling_DB_Flow\".\"Output\"",
+      "name": "Output",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Scaling_DB_Level\".\"Enable\"",
+      "name": "Enable",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"Scaling_DB_Level\".\"Input\"",
+      "name": "Input",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"Scaling_DB_Level\".\"Input_Lim_Low\"",
+      "name": "Input_Lim_Low",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"Scaling_DB_Level\".\"Input_Lim_High\"",
+      "name": "Input_Lim_High",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"Scaling_DB_Level\".\"Out_Lim_Low\"",
+      "name": "Out_Lim_Low",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Scaling_DB_Level\".\"Out_Lim_High\"",
+      "name": "Out_Lim_High",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Scaling_DB_Level\".\"Output\"",
+      "name": "Output",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Scaling_DB_Temperature\".\"Enable\"",
+      "name": "Enable",
+      "data_type": "BOOL"
+    },
+    {
+      "node_id": "ns=3;s=\"Scaling_DB_Temperature\".\"Input\"",
+      "name": "Input",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"Scaling_DB_Temperature\".\"Input_Lim_Low\"",
+      "name": "Input_Lim_Low",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"Scaling_DB_Temperature\".\"Input_Lim_High\"",
+      "name": "Input_Lim_High",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"Scaling_DB_Temperature\".\"Out_Lim_Low\"",
+      "name": "Out_Lim_Low",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Scaling_DB_Temperature\".\"Out_Lim_High\"",
+      "name": "Out_Lim_High",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Scaling_DB_Temperature\".\"Output\"",
+      "name": "Output",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Temp_PID_Settings\".\"P_Gain\"",
+      "name": "P_Gain",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Temp_PID_Settings\".\"D_Time\"",
+      "name": "D_Time",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Temp_PID_Settings\".\"I_Time\"",
+      "name": "I_Time",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Temp_PID_Settings\".\"Cycle_Time\"",
+      "name": "Cycle_Time",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Temp_PID_Settings\".\"Manual_Value\"",
+      "name": "Manual_Value",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Temp_PID_Settings\".\"Offset\"",
+      "name": "Offset",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Temp_PID_Settings\".\"Set_Point\"",
+      "name": "Set_Point",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Temp_PID_Settings\".\"Out_Limit_Low\"",
+      "name": "Out_Limit_Low",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Temp_PID_Settings\".\"Out_Limit_High\"",
+      "name": "Out_Limit_High",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Temp_PID_Settings\".\"Set_Mode\"",
+      "name": "Set_Mode",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"Temp_PID_Settings\".\"Temp_Low_Limit\"",
+      "name": "Temp_Low_Limit",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Temp_PID_Settings\".\"Temp_High_Limit\"",
+      "name": "Temp_High_Limit",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Temp_PID_Settings\".\"Spare_1\"",
+      "name": "Spare_1",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Temp_PID_Settings\".\"Spare_2\"",
+      "name": "Spare_2",
+      "data_type": "REAL"
+    },
+    {
+      "node_id": "ns=3;s=\"Temp_PID_Settings\".\"Spare_3\"",
+      "name": "Spare_3",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"Temp_PID_Settings\".\"Spare_4\"",
+      "name": "Spare_4",
+      "data_type": "INT"
+    },
+    {
+      "node_id": "ns=3;s=\"Temp_PID_Settings\".\"b_Start_Temp_Control\"",
+      "name": "b_Start_Temp_Control",
+      "data_type": "BOOL"
+    }
+  ],
+  "tia_projects": [
+    {
+      "folder": "11-06-2026",
+      "project_file": "braja11-06.ap19"
+    },
+    {
+      "folder": "2-6-2026",
+      "project_file": "2-6-2026.ap19"
+    },
+    {
+      "folder": "3-6-2026",
+      "project_file": "3-6-2026.ap19"
+    },
+    {
+      "folder": "BRAJA CONVETER",
+      "project_file": "BRAJA CONVETER.ap19"
+    },
+    {
+      "folder": "DIBYAJYOTI SAHOO1",
+      "project_file": "DIBYAJYOTI SAHOO1.ap19"
+    },
+    {
+      "folder": "Learning",
+      "project_file": "Learning.ap19"
+    },
+    {
+      "folder": "Project-1",
+      "project_file": "Project-1.ap19"
+    },
+    {
+      "folder": "Project1",
+      "project_file": "Project1.ap19"
+    },
+    {
+      "folder": "Project1_demo",
+      "project_file": "Project1_demo.ap19"
+    },
+    {
+      "folder": "Project4 AK~47",
+      "project_file": "Project4 AK~47.ap19"
+    },
+    {
+      "folder": "Project4 tral",
+      "project_file": "Project4 tral.ap19"
+    },
+    {
+      "folder": "Project4 tral 01",
+      "project_file": "Project4 tral 01.ap19"
+    },
+    {
+      "folder": "Project4001",
+      "project_file": "Project4001.ap19"
+    },
+    {
+      "folder": "Project4002002",
+      "project_file": "Project4002002.ap19"
+    },
+    {
+      "folder": "Project4002003",
+      "project_file": "Project4002003.ap19"
+    },
+    {
+      "folder": "Project40020040",
+      "project_file": "Project40020040.ap19"
+    },
+    {
+      "folder": "Project400200410",
+      "project_file": "Project400200410.ap19"
+    },
+    {
+      "folder": "exp_1",
+      "project_file": "immt p1.ap19"
+    },
+    {
+      "folder": "exp_2",
+      "project_file": "immt p_2.ap19"
+    },
+    {
+      "folder": "exp_3",
+      "project_file": "immt p_3.ap19"
+    },
+    {
+      "folder": "exp_4",
+      "project_file": "immt p_3.ap19"
+    },
+    {
+      "folder": "exp_5",
+      "project_file": "immt_p 4.ap19"
+    },
+    {
+      "folder": "exp_7",
+      "project_file": "immt_p7.ap19"
+    },
+    {
+      "folder": "exp_8",
+      "project_file": "exp_8.ap19"
+    },
+    {
+      "folder": "new 01",
+      "project_file": "new 01.ap19"
+    },
+    {
+      "folder": "project 3",
+      "project_file": "project 3.ap19"
+    },
+    {
+      "folder": "project 5",
+      "project_file": "project 5.ap19"
+    }
+  ],
+  "docs": [
+    {
+      "filename": "PLC_and_SCADA_5_Day_Training_Plan.pdf",
+      "label": "5-Day PLC & SCADA Training Plan (CSIR-IMMT)",
+      "size_kb": 201.7,
+      "url": "/static/docs/PLC_and_SCADA_5_Day_Training_Plan.pdf"
+    },
+    {
+      "filename": "door bell hmi.pdf",
+      "label": "Exp 01: Door Bell HMI Design PDF",
+      "size_kb": 216.7,
+      "url": "/static/docs/door bell hmi.pdf"
+    },
+    {
+      "filename": "door bell program.pdf",
+      "label": "Exp 01: Door Bell Ladder Program PDF",
+      "size_kb": 60.3,
+      "url": "/static/docs/door bell program.pdf"
+    },
+    {
+      "filename": "exp1 by s.pdf",
+      "label": "Exp 01: Door Bell Lab Sheet PDF",
+      "size_kb": 60.1,
+      "url": "/static/docs/exp1 by s.pdf"
+    },
+    {
+      "filename": "exp2 by s.pdf",
+      "label": "Exp 02: Light Switching Program PDF",
+      "size_kb": 71.7,
+      "url": "/static/docs/exp2 by s.pdf"
+    },
+    {
+      "filename": "exp 3 by s.pdf",
+      "label": "Exp 03: Silo Control Program PDF",
+      "size_kb": 66.0,
+      "url": "/static/docs/exp 3 by s.pdf"
+    },
+    {
+      "filename": "exp 4 by s.pdf",
+      "label": "Exp 04: 7-Segment Display Program PDF",
+      "size_kb": 67.7,
+      "url": "/static/docs/exp 4 by s.pdf"
+    }
+  ]
+}

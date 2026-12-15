@@ -1,0 +1,14 @@
+WEBVTT
+
+00:00.000 --> 00:09.878
+Modern SCADA systems bridge the plant floor to supervisory control rooms using OPC UA.
+
+00:09.878 --> 00:19.756
+Inside the Siemens S7 1500 PLC, process variables such as analog input AI zero value and manual control valve command b CV1 Open Man are published under namespace three.
+
+00:19.756 --> 00:29.634
+OPC UA secures telemetry with X509 certificates and encrypted sessions over TCP port 4840.
+
+00:29.634 --> 00:39.512
+The SCADA Master Terminal Unit subscribes to these tags and renders clean ISA 101 high performance tank mimics, alarms, and historical trends.
+

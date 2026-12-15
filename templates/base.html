@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="{{ theme or 'dark' }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Cyber Automation & CSIR-IMMT PLC/SCADA Portal{% endblock %}</title>
+  <meta name="description" content="Multi-layer PLC, SCADA, OT Cybersecurity & AI Video Learning Portal backed by 5 TB Google Drive storage." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/portal.css" />
+  {% block head_extra %}{% endblock %}
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">
+        <span class="brand-badge">[CAE // IMMT]</span>
+        <span>PLC &amp; SCADA Academy</span>
+      </a>
+
+      <nav class="nav-links">
+        <a class="nav-pill {% if request.path == '/' %}active{% endif %}" href="/">Portal Home</a>
+        <a class="nav-pill {% if request.path == '/student' %}active{% endif %}" href="/student">Student Hub</a>
+        <a class="nav-pill {% if request.path == '/admin' %}active{% endif %}" href="/admin">Admin Console</a>
+        <a class="nav-pill {% if request.path == '/privacy' %}active{% endif %}" href="/privacy">Privacy &amp; Cookies</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-sm" id="themeBtn" onclick="toggleTheme()" title="Toggle Theme">
+          {{ '🌙 Dark' if (theme or 'dark') == 'dark' else '☀️ Light' }}
+        </button>
+
+        {% if student %}
+          <a class="btn btn-sm btn-green" href="/student">🎓 {{ student.username }}</a>
+        {% elif admin %}
+          <a class="btn btn-sm btn-amber" href="/admin">🛡️ {{ admin.username }}</a>
+        {% else %}
+          <a class="btn btn-sm btn-primary" href="/login/student">🎓 Student Login</a>
+          <a class="btn btn-sm btn-amber" href="/login/admin">🔐 Admin Login</a>
+        {% endif %}
+
+        {% if student or admin %}
+          <button class="btn btn-sm btn-danger" onclick="logoutScope('all')">Sign Out</button>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;">
+      <div>
+        <strong>Cyber Automation Engineer &amp; CSIR-IMMT Bhubaneswar</strong> · 19 PLC Static Kits · 5-Day SCADA Curriculum · 5 TB Drive Vault
+      </div>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+        <a href="/login/student">Student Portal Window</a>
+        <a href="/login/admin">Admin Login Window</a>
+        <a href="/privacy">Cookie Settings &amp; Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cookie Consent Banner -->
+  <div class="cookie-banner" id="cookieBanner" {% if consent and consent.decided %}hidden{% endif %}>
+    <div style="flex:1;min-width:260px;">
+      <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.3rem;">
+        <span class="badge">🍪 PRIVACY &amp; COOKIES</span>
+        <strong>Essential Auth Cookies &amp; Learning Telemetry</strong>
+      </div>
+      <p style="font-size:.84rem;color:var(--text-1);">
+        We use <strong>HttpOnly signed session cookies</strong> for separate Student &amp; Admin authentication, plus optional functional (theme) and analytics preferences synced to Google Drive. Read our <a href="/privacy">Privacy &amp; Cookie Policy</a>.
+      </p>
+    </div>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+      <button class="btn btn-sm" id="cookieCustomizeBtn">Customize</button>
+      <button class="btn btn-sm" id="cookieEssentialOnly">Essential Only</button>
+      <button class="btn btn-sm btn-green" id="cookieAcceptAll">Accept All</button>
+    </div>
+  </div>
+
+  <!-- Cookie Preferences Modal -->
+  <div class="modal-backdrop" id="cookieModal" hidden>
+    <div class="card modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+        <h3>🍪 Cookie &amp; Privacy Preferences</h3>
+        <button class="btn btn-sm" id="cookieModalClose">✕</button>
+      </div>
+      <div class="form-group card" style="padding:.85rem;margin-bottom:.75rem;">
+        <label style="display:flex;justify-content:space-between;align-items:center;margin:0;">
+          <span><strong>Essential Session &amp; CSRF Cookies</strong><br><small style="color:var(--text-1);">Required for Student/Admin HttpOnly login security.</small></span>
+          <input type="checkbox" checked disabled />
+        </label>
+      </div>
+      <div class="form-group card" style="padding:.85rem;margin-bottom:.75rem;">
+        <label style="display:flex;justify-content:space-between;align-items:center;margin:0;cursor:pointer;">
+          <span><strong>Functional Preference Cookies</strong><br><small style="color:var(--text-1);">Remembers Dark/Light UI theme across visits.</small></span>
+          <input type="checkbox" id="prefFunctional" {% if not consent or consent.functional %}checked{% endif %} />
+        </label>
+      </div>
+      <div class="form-group card" style="padding:.85rem;margin-bottom:1rem;">
+        <label style="display:flex;justify-content:space-between;align-items:center;margin:0;cursor:pointer;">
+          <span><strong>Learning Progress Analytics</strong><br><small style="color:var(--text-1);">Logs lab completion &amp; video watch telemetry to Drive.</small></span>
+          <input type="checkbox" id="prefAnalytics" {% if consent and consent.analytics %}checked{% endif %} />
+        </label>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:.5rem;">
+        <button class="btn btn-green" id="cookieSaveCustom">Save Preferences</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/portal.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

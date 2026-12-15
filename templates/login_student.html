@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% block title %}Student Portal Login & Registration · CAE PLC Academy{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+  <div class="card auth-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.85rem;">
+      <span class="badge">LAYER 2 · STUDENT ACCESS WINDOW</span>
+      <a href="/login/admin" style="font-size:.82rem;">Admin? Go to Admin Login →</a>
+    </div>
+
+    <h2 style="margin-bottom:.3rem;">🎓 Student Portal Window</h2>
+    <p style="color:var(--text-1);font-size:.88rem;margin-bottom:1.1rem;">
+      Sign in or create a student account. Credentials are <strong>scrypt-hashed</strong> and persisted in the <strong>5 TB Google Drive database</strong>.
+    </p>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="tabSignIn" onclick="switchTab('signin')">Sign In</button>
+      <button class="tab-btn" id="tabRegister" onclick="switchTab('register')">New Student Register</button>
+    </div>
+
+    <div id="authAlert" class="alert" style="display:none;"></div>
+
+    <!-- Sign In Form -->
+    <form id="studentLoginForm">
+      <div class="form-group">
+        <label>Student Email or Username</label>
+        <input class="input" id="stuIdentity" required placeholder="e.g. student01@csir-immt.in or student01" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input class="input" id="stuPassword" type="password" required placeholder="Enter your password" />
+      </div>
+      <button class="btn btn-primary" style="width:100%;" type="submit">Sign In to Student Hub</button>
+
+      <div class="card" style="margin-top:1rem;padding:.8rem;background:var(--bg-1);font-size:.8rem;color:var(--text-1);">
+        <strong>Demo Student Account:</strong><br/>
+        Email: <code class="mono">student01@csir-immt.in</code> · Password: <code class="mono">Student@2026</code>
+      </div>
+    </form>
+
+    <!-- Registration Form -->
+    <form id="studentRegisterForm" style="display:none;">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input class="input" id="regName" required placeholder="e.g. Dibyajyoti Sahoo" />
+      </div>
+      <div class="grid-2" style="gap:.75rem;">
+        <div class="form-group">
+          <label>Username</label>
+          <input class="input" id="regUsername" required placeholder="dibya_plc" />
+        </div>
+        <div class="form-group">
+          <label>Batch / Lab Group</label>
+          <input class="input" id="regBatch" value="IMMT-2026-Batch-A" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input class="input" id="regEmail" type="email" required placeholder="student@example.com" />
+      </div>
+      <div class="form-group">
+        <label>Department</label>
+        <input class="input" id="regDept" value="Electronics & Instrumentation Engineering" />
+      </div>
+      <div class="form-group">
+        <label>Password (min 6 characters)</label>
+        <input class="input" id="regPassword" type="password" minlength="6" required placeholder="Create a strong password" />
+      </div>
+      <div class="form-group" style="font-size:.82rem;color:var(--text-1);">
+        <label style="display:flex;gap:.5rem;align-items:flex-start;cursor:pointer;font-weight:500;">
+          <input type="checkbox" id="regAcceptPrivacy" required style="width:auto;margin-top:.2rem;" />
+          <span>I accept the <a href="/privacy" target="_blank">Privacy Policy</a>, essential HttpOnly session cookies, and saving my scrypt-hashed credentials &amp; progress to Google Drive.</span>
+        </label>
+        <label style="display:flex;gap:.5rem;align-items:center;cursor:pointer;font-weight:500;margin-top:.4rem;">
+          <input type="checkbox" id="regFuncCookie" checked style="width:auto;" />
+          <span>Allow functional theme &amp; playback cookies</span>
+        </label>
+      </div>
+      <button class="btn btn-green" style="width:100%;" type="submit">Create Student Account &amp; Sync to Drive</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function switchTab(mode) {
+  document.getElementById("authAlert").style.display = "none";
+  const isLogin = mode === "signin";
+  document.getElementById("studentLoginForm").style.display = isLogin ? "block" : "none";
+  document.getElementById("studentRegisterForm").style.display = isLogin ? "none" : "block";
+  document.getElementById("tabSignIn").classList.toggle("active", isLogin);
+  document.getElementById("tabRegister").classList.toggle("active", !isLogin);
+}
+
+function showAuthMsg(msg, ok = false) {
+  const el = document.getElementById("authAlert");
+  el.className = "alert " + (ok ? "alert-ok" : "alert-err");
+  el.textContent = msg;
+  el.style.display = "block";
+}
+
+document.getElementById("studentLoginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const res = await fetch("/api/auth/student/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      identity: document.getElementById("stuIdentity").value,
+      password: document.getElementById("stuPassword").value,
+    }),
+  });
+  const data = await res.json();
+  if (res.ok && data.success) {
+    window.location.href = data.redirect || "/student";
+  } else {
+    showAuthMsg(data.error || "Login failed.");
+  }
+});
+
+document.getElementById("studentRegisterForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const res = await fetch("/api/auth/student/register", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      full_name: document.getElementById("regName").value,
+      username: document.getElementById("regUsername").value,
+      batch: document.getElementById("regBatch").value,
+      email: document.getElementById("regEmail").value,
+      department: document.getElementById("regDept").value,
+      password: document.getElementById("regPassword").value,
+      accept_privacy: document.getElementById("regAcceptPrivacy").checked,
+      functional_cookies: document.getElementById("regFuncCookie").checked,
+    }),
+  });
+  const data = await res.json();
+  if (res.ok && data.success) {
+    showAuthMsg("Registered & synced to Google Drive! Redirecting...", true);
+    setTimeout(() => { window.location.href = data.redirect || "/student"; }, 500);
+  } else {
+    showAuthMsg(data.error || "Registration failed.");
+  }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+{% block title %}Cyber Automation & CSIR-IMMT PLC/SCADA Multi-Layer Portal{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="badge badge-green">⚡ MULTI-LAYER ICS / PLC / SCADA PLATFORM · 5 TB GOOGLE DRIVE BACKED</span>
+      <h1>
+        Master <span class="gradient-text">Siemens PLC, SCADA</span> &amp; OT Cybersecurity
+      </h1>
+      <p style="color:var(--text-1);font-size:1.02rem;max-width:600px;">
+        Built from the <strong>CSIR-IMMT Bhubaneswar 5-Day PLC &amp; SCADA Curriculum</strong>, <strong>19 Static Kit Industrial Experiments</strong>,
+        <strong>449 S7-1500 OPC UA Tags</strong>, and <strong>AI-Generated PLC Video Lessons</strong> — with isolated Student &amp; Admin login windows,
+        strict cookie governance, and encrypted credential persistence in your 5 TB Google Drive.
+      </p>
+
+      <div style="display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.35rem;">
+        <a href="/login/student" class="btn btn-primary">🎓 Student Login / Register</a>
+        <a href="/login/admin" class="btn btn-amber">🔐 Admin Console Login</a>
+        <a href="#ai-videos" class="btn">🎬 Watch AI PLC Videos</a>
+        <a href="/privacy" class="btn">🍪 Privacy &amp; Cookies</a>
+      </div>
+
+      <div class="hero-stat-strip" id="heroStats">
+        <div class="stat-box"><strong>19</strong><span>Static Kit PLC Labs</span></div>
+        <div class="stat-box"><strong>5 Days</strong><span>SCADA Curriculum</span></div>
+        <div class="stat-box"><strong>449</strong><span>S7-1500 OPC UA Tags</span></div>
+        <div class="stat-box"><strong>5 TB</strong><span>Google Drive Vault</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <img src="/static/images/hero_automation.jpg" alt="Industrial PID Process Control & IEC 62443 OT Firewall Architecture" />
+      <div style="padding:.85rem 1.1rem;background:var(--bg-1);border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+        <span class="mono" style="font-size:.8rem;color:var(--cyan);">LAYERED ARCHITECTURE · IEC 62443 + S7-1500</span>
+        <span class="badge badge-green">LIVE PORTAL</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Separate Access Portals Section -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">Multi-Layer Access Windows</h2>
+        <p class="section-sub">Distinct role-isolated login windows with HttpOnly signed cookies and Google Drive credential verification.</p>
+      </div>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <span class="badge">LAYER 2 · STUDENT PORTAL</span>
+        <h3 style="margin:.7rem 0 .4rem;">🎓 Student Learning Hub</h3>
+        <p style="color:var(--text-1);font-size:.9rem;margin-bottom:1rem;">
+          Dedicated student login &amp; self-registration window. Access the 19-experiment Ladder Logic Simulator, 5-Day training decks,
+          4 AI PLC videos, 449 OPC UA tags, PID Gain Calculator, and Drive-saved lab notes.
+        </p>
+        <a href="/login/student" class="btn btn-primary">Open Student Login →</a>
+      </div>
+      <div class="card">
+        <span class="badge badge-amber">LAYER 3 · ADMIN CONSOLE</span>
+        <h3 style="margin:.7rem 0 .4rem;">🔐 Admin Command Center</h3>
+        <p style="color:var(--text-1);font-size:.9rem;margin-bottom:1rem;">
+          Restricted administrator window. Manage student credentials, monitor live 5 TB Google Drive storage &amp; backups,
+          inspect security audit logs, and publish training announcements.
+        </p>
+        <a href="/login/admin" class="btn btn-amber">Open Admin Login →</a>
+      </div>
+      <div class="card">
+        <span class="badge badge-green">LAYER 4 · PRIVACY &amp; GDPR</span>
+        <h3 style="margin:.7rem 0 .4rem;">🍪 Cookie &amp; Privacy Center</h3>
+        <p style="color:var(--text-1);font-size:.9rem;margin-bottom:1rem;">
+          Full transparency over essential auth cookies, functional theme cookies, and learning analytics.
+          Export or erase your Drive-stored profile anytime.
+        </p>
+        <a href="/privacy" class="btn btn-green">Manage Privacy &amp; Cookies →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI PLC Video Showcase -->
+<section class="section" id="ai-videos" style="background:var(--bg-glass);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">🎬 AI-Narrated PLC &amp; SCADA Video Academy</h2>
+        <p class="section-sub">HD animated instructional videos with synthesized AI voiceover and WebVTT captions covering scan cycles, Star-Delta contactors, OPC UA, and PID + OT security.</p>
+      </div>
+      <a href="/student" class="btn btn-primary btn-sm">Open Full Video Lab in Student Hub →</a>
+    </div>
+    <div class="grid-2" id="publicVideosGrid"></div>
+  </div>
+</section>
+
+<!-- 5-Day Curriculum Preview -->
+<section class="section" id="curriculum">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">📘 5-Day CSIR-IMMT PLC &amp; SCADA Curriculum</h2>
+        <p class="section-sub">Structured progression from PLC hardware &amp; ladder logic to OPC UA networking and ISA-18.2 capstone systems.</p>
+      </div>
+    </div>
+    <div class="table-wrap card" style="padding:0;">
+      <table>
+        <thead>
+          <tr><th>Day</th><th>Focus Area</th><th>Morning Theory</th><th>Afternoon Hands-On Lab</th></tr>
+        </thead>
+        <tbody id="publicScheduleBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Author & Technical Blog -->
+<section class="section" id="blog" style="background:var(--bg-glass);border-top:1px solid var(--border);">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">⚡ Cyber Automation Engineer · Technical Insights</h2>
+        <p class="section-sub">By <strong>Dibyajyoti Sahoo</strong> — ICS/SCADA Security Researcher &amp; CSIR-IMMT Automation Trainer.</p>
+      </div>
+    </div>
+    <div class="grid-2" id="publicBlogGrid"></div>
+
+    <div class="card" style="margin-top:1.5rem;border-color:rgba(255,170,0,.38);">
+      <h3 style="color:var(--amber);margin-bottom:.4rem;">🛡️ Ethical Commitment &amp; OT Safety Disclaimer</h3>
+      <p style="color:var(--text-1);font-size:.9rem;">
+        All PLC programs, SCADA architectures, and OT cybersecurity techniques on this platform are intended strictly for educational
+        and authorized engineering training at CSIR-IMMT and academic labs. Always follow lockout/tagout and authorization protocols before touching live industrial hardware.
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  const res = await fetch("/api/public/overview");
+  const data = await res.json();
+  if (!data.success) return;
+
+  const vGrid = document.getElementById("publicVideosGrid");
+  vGrid.innerHTML = (data.videos || []).map(v => `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem;gap:.5rem;flex-wrap:wrap;">
+        <span class="badge">${v.module}</span>
+        <span class="mono" style="font-size:.78rem;color:var(--text-1);">${v.duration_sec}s · ${v.size_mb} MB</span>
+      </div>
+      <h3 style="margin-bottom:.65rem;font-size:1.05rem;">${v.title}</h3>
+      <video class="video-frame" controls preload="metadata" poster="${v.poster_url}">
+        <source src="${v.video_url}" type="video/mp4" />
+        <track label="English Captions" kind="subtitles" srclang="en" src="${v.vtt_url}" default />
+      </video>
+      <p style="font-size:.83rem;color:var(--text-1);margin-top:.65rem;">${v.transcript}</p>
+    </div>
+  `).join("");
+
+  const sBody = document.getElementById("publicScheduleBody");
+  sBody.innerHTML = (data.training_schedule || []).map(r => `
+    <tr>
+      <td><strong class="mono" style="color:var(--cyan);">${r.day}</strong></td>
+      <td><strong>${r.focus}</strong></td>
+      <td style="color:var(--text-1);">${r.morning}</td>
+      <td style="color:var(--text-1);">${r.afternoon}</td>
+    </tr>
+  `).join("");
+
+  const bGrid = document.getElementById("publicBlogGrid");
+  bGrid.innerHTML = (data.posts || []).map(p => `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;">
+        <span class="badge">${p.icon} ${p.category}</span>
+        <span class="mono" style="font-size:.78rem;color:var(--text-2);">${p.date} · ${p.read_time}</span>
+      </div>
+      <h3 style="margin-bottom:.45rem;font-size:1.08rem;">${p.title}</h3>
+      <p style="color:var(--text-1);font-size:.9rem;margin-bottom:.75rem;">${p.excerpt}</p>
+      <div style="display:flex;gap:.4rem;flex-wrap:wrap;">
+        ${p.tags.map(t => `<span class="badge badge-green">#${t}</span>`).join("")}
+      </div>
+    </div>
+  `).join("");
+});
+</script>
+{% endblock %}

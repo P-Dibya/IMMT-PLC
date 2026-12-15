@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Admin Console Login · CAE PLC Academy{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+  <div class="card auth-card" style="border-color:rgba(255,170,0,.45);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.85rem;">
+      <span class="badge badge-amber">LAYER 3 · RESTRICTED ADMIN WINDOW</span>
+      <a href="/login/student" style="font-size:.82rem;">Student? Student Login →</a>
+    </div>
+
+    <h2 style="margin-bottom:.3rem;">🔐 Administrator Console Login</h2>
+    <p style="color:var(--text-1);font-size:.88rem;margin-bottom:1.1rem;">
+      Separate privileged login window for managing student credentials, 5 TB Google Drive storage sync, security logs, and course resources. Student accounts are strictly blocked here.
+    </p>
+
+    {% if err == 'admin_required' %}
+      <div class="alert alert-err">Administrator authentication cookie required to open /admin.</div>
+    {% endif %}
+    <div id="adminAuthAlert" class="alert" style="display:none;"></div>
+
+    <form id="adminLoginForm">
+      <div class="form-group">
+        <label>Admin Username or Email</label>
+        <input class="input" id="admIdentity" required placeholder="admin or sahoodebuna78@gmail.com" />
+      </div>
+      <div class="form-group">
+        <label>Admin Password</label>
+        <input class="input" id="admPassword" type="password" required placeholder="Enter administrator password" />
+      </div>
+      <button class="btn btn-amber" style="width:100%;" type="submit">Unlock Admin Command Center</button>
+
+      <div class="card" style="margin-top:1rem;padding:.8rem;background:var(--bg-1);font-size:.8rem;color:var(--text-1);">
+        <strong>Configured Admin Account:</strong><br/>
+        Username: <code class="mono">admin</code> (or <code class="mono">sahoodebuna78@gmail.com</code>)<br/>
+        Initial Password: <code class="mono">Admin@IMMT2026</code> (you can rotate it inside Admin Console)
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const alertEl = document.getElementById("adminAuthAlert");
+  alertEl.style.display = "none";
+  const res = await fetch("/api/auth/admin/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      identity: document.getElementById("admIdentity").value,
+      password: document.getElementById("admPassword").value,
+    }),
+  });
+  const data = await res.json();
+  if (res.ok && data.success) {
+    window.location.href = data.redirect || "/admin";
+  } else {
+    alertEl.className = "alert alert-err";
+    alertEl.textContent = data.error || "Admin login failed.";
+    alertEl.style.display = "block";
+  }
+});
+</script>
+{% endblock %}

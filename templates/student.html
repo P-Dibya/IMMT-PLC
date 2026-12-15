@@ -1,0 +1,557 @@
+{% extends "base.html" %}
+{% block title %}Student Learning Hub · CSIR-IMMT PLC & SCADA Portal{% endblock %}
+
+{% block head_extra %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="container section" style="padding-top:2rem;">
+  <!-- Top Student Profile & Drive Progress Strip -->
+  <div class="card" style="margin-bottom:1.25rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;">
+    <div>
+      <span class="badge badge-green">LAYER 2 · STUDENT LEARNING HUB · GOOGLE DRIVE SYNCED</span>
+      <h1 style="font-size:1.55rem;margin-top:.45rem;">Welcome, {{ user.full_name }}</h1>
+      <p style="color:var(--text-1);font-size:.86rem;">
+        {{ user.department }} · Batch <code class="mono">{{ user.batch }}</code>
+        {% if is_admin %} · <span class="badge badge-amber">Previewing as Admin</span>{% endif %}
+      </p>
+    </div>
+    <div style="display:flex;gap:.75rem;flex-wrap:wrap;">
+      <div class="stat-box"><strong id="statExpDone">0/19</strong><span>Experiments</span></div>
+      <div class="stat-box"><strong id="statDayDone">0/5</strong><span>Training Days</span></div>
+      <div class="stat-box"><strong id="statVidDone">0/4</strong><span>AI Videos</span></div>
+    </div>
+  </div>
+
+  <!-- Announcements Banner -->
+  <div id="stuAnnouncements" style="margin-bottom:1.25rem;"></div>
+
+  <!-- Multi-Tab Learning Workspace -->
+  <div class="tabs" id="studentTabs">
+    <button class="tab-btn active" onclick="openStuTab('tab-exps', this)">🔌 19 PLC Kits &amp; Simulator</button>
+    <button class="tab-btn" onclick="openStuTab('tab-plan', this)">📘 5-Day Training &amp; Slides</button>
+    <button class="tab-btn" onclick="openStuTab('tab-videos', this)">🎬 AI PLC Videos (4)</button>
+    <button class="tab-btn" onclick="openStuTab('tab-opcua', this)">📡 OPC UA Tags (449) &amp; TIA</button>
+    <button class="tab-btn" onclick="openStuTab('tab-pid', this)">🎛️ PID Gain Simulator</button>
+    <button class="tab-btn" onclick="openStuTab('tab-docs', this)">📄 Lab PDFs &amp; My Notes</button>
+  </div>
+
+  <!-- TAB 1: 19 PLC Experiments & Live Simulator -->
+  <div id="tab-exps" class="stu-panel">
+    <div style="display:grid;grid-template-columns:340px 1fr;gap:1.25rem;align-items:start;">
+      <div class="card" style="padding:1rem;">
+        <input class="input" id="expSearch" placeholder="Filter 19 experiments..." oninput="renderExpList()" style="margin-bottom:.75rem;" />
+        <div id="expList" style="display:flex;flex-direction:column;gap:.45rem;max-height:620px;overflow-y:auto;"></div>
+      </div>
+
+      <div class="card" id="expDetailCard">
+        <p style="color:var(--text-1);">Select an experiment from the left to inspect its I/O table, sequence, and run the live PLC simulator.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: 5-Day Training Plan & PPTX Outlines -->
+  <div id="tab-plan" class="stu-panel" style="display:none;">
+    <div id="daysContainer" class="grid-2"></div>
+  </div>
+
+  <!-- TAB 3: AI PLC Video Academy -->
+  <div id="tab-videos" class="stu-panel" style="display:none;">
+    <div id="stuVideosGrid" class="grid-2"></div>
+  </div>
+
+  <!-- TAB 4: OPC UA Tag Explorer & TIA Projects -->
+  <div id="tab-opcua" class="stu-panel" style="display:none;">
+    <div class="card" style="margin-bottom:1.25rem;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.9rem;">
+        <div>
+          <h3>Siemens S7-1500 OPC UA NodeSet (<span id="opcCount">0</span> Tags)</h3>
+          <p style="color:var(--text-1);font-size:.86rem;">Extracted directly from <code class="mono">SCADA SYSTEM5.0.PLC_1.OPCUA.xml</code></p>
+        </div>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+          <input class="input" id="opcSearch" placeholder="Search tag e.g. AI_0, Clock, Drain..." oninput="renderOpcTags()" style="width:260px;" />
+          <select id="opcTypeFilter" onchange="renderOpcTags()" style="width:140px;">
+            <option value="">All Types</option>
+            <option value="BOOL">BOOL</option>
+            <option value="INT">INT</option>
+            <option value="REAL">REAL</option>
+            <option value="TIME">TIME</option>
+            <option value="WORD">WORD</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap" style="max-height:380px;overflow-y:auto;">
+        <table>
+          <thead><tr><th>Display Name</th><th>OPC UA NodeId</th><th>Data Type</th></tr></thead>
+          <tbody id="opcTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:.75rem;">📁 TIA Portal v19 Project Archive (<span id="tiaCount">0</span> Projects)</h3>
+      <div id="tiaGrid" class="grid-4"></div>
+    </div>
+  </div>
+
+  <!-- TAB 5: PID Controller Simulator -->
+  <div id="tab-pid" class="stu-panel" style="display:none;">
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="margin-bottom:.75rem;">🎛️ PID Gain Tuning Controls</h3>
+        <div class="form-group">
+          <label>Proportional Gain Kp: <strong class="mono" id="valKp">2.2</strong></label>
+          <input type="range" id="pidKp" min="0.1" max="8.0" step="0.1" value="2.2" oninput="runPidSim()" style="width:100%;" />
+        </div>
+        <div class="form-group">
+          <label>Integral Gain Ki: <strong class="mono" id="valKi">0.9</strong></label>
+          <input type="range" id="pidKi" min="0.0" max="4.0" step="0.05" value="0.9" oninput="runPidSim()" style="width:100%;" />
+        </div>
+        <div class="form-group">
+          <label>Derivative Gain Kd: <strong class="mono" id="valKd">0.4</strong></label>
+          <input type="range" id="pidKd" min="0.0" max="3.0" step="0.05" value="0.4" oninput="runPidSim()" style="width:100%;" />
+        </div>
+        <div class="form-group">
+          <label>Setpoint (SP %): <strong class="mono" id="valSp">65</strong>%</label>
+          <input type="range" id="pidSp" min="20" max="90" step="1" value="65" oninput="runPidSim()" style="width:100%;" />
+        </div>
+        <div class="grid-2" style="gap:.65rem;margin-top:1rem;">
+          <div class="stat-box"><strong id="mRise">--</strong><span>Rise Time (s)</span></div>
+          <div class="stat-box"><strong id="mOver">--</strong><span>Overshoot (%)</span></div>
+          <div class="stat-box"><strong id="mSettle">--</strong><span>Settling Time (s)</span></div>
+          <div class="stat-box"><strong id="mErr">--</strong><span>Steady Error (%)</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:.75rem;">📈 Live Closed-Loop Step Response (PV vs SP)</h3>
+        <canvas id="pidChart" height="270"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 6: PDFs & Drive Notes -->
+  <div id="tab-docs" class="stu-panel" style="display:none;">
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="margin-bottom:.75rem;">📄 Official CSIR-IMMT Lab PDFs</h3>
+        <div id="docsList" style="display:flex;flex-direction:column;gap:.6rem;"></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:.4rem;">📝 Personal Lab Notebook (Saved to Google Drive)</h3>
+        <p style="color:var(--text-1);font-size:.85rem;margin-bottom:.75rem;">Write ladder debugging notes, wiring checks, or commissioning observations.</p>
+        <textarea id="stuNotes" rows="12" placeholder="Write your PLC lab notes here..."></textarea>
+        <button class="btn btn-green" style="margin-top:.75rem;" onclick="saveProgress()">💾 Save Notes &amp; Progress to Google Drive</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let HUB = null;
+let PROGRESS = { completed_experiments: [], completed_days: [], watched_videos: [], notes: "" };
+let CURRENT_EXP_ID = 1;
+let SIM_INPUTS = {};
+let SIM_TIMER = null;
+let PID_CHART = null;
+
+function openStuTab(id, btn) {
+  document.querySelectorAll(".stu-panel").forEach(p => p.style.display = "none");
+  document.getElementById(id).style.display = "block";
+  document.querySelectorAll("#studentTabs .tab-btn").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  if (id === "tab-pid") setTimeout(runPidSim, 40);
+}
+
+async function loadStudentHub() {
+  const res = await fetch("/api/student/hub");
+  const data = await res.json();
+  if (!data.success) return;
+  HUB = data.knowledge_base;
+  HUB.videos = data.videos || [];
+  PROGRESS = data.progress || PROGRESS;
+
+  document.getElementById("stuNotes").value = PROGRESS.notes || "";
+  renderAnnouncements(data.announcements || []);
+  updateStats();
+  renderExpList();
+  selectExp(1);
+  renderTrainingDays();
+  renderVideos();
+  renderOpcTags();
+  renderTiaProjects();
+  renderDocs();
+}
+
+function updateStats() {
+  document.getElementById("statExpDone").textContent = `${(PROGRESS.completed_experiments || []).length}/19`;
+  document.getElementById("statDayDone").textContent = `${(PROGRESS.completed_days || []).length}/5`;
+  document.getElementById("statVidDone").textContent = `${(PROGRESS.watched_videos || []).length}/${(HUB.videos || []).length}`;
+}
+
+async function saveProgress() {
+  PROGRESS.notes = document.getElementById("stuNotes").value;
+  const res = await fetch("/api/student/progress", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(PROGRESS),
+  });
+  if (res.ok) {
+    updateStats();
+    showToast("Progress & notes synced to Google Drive!");
+  }
+}
+
+function renderAnnouncements(items) {
+  const el = document.getElementById("stuAnnouncements");
+  if (!items.length) { el.innerHTML = ""; return; }
+  el.innerHTML = items.slice(0, 2).map(a => `
+    <div class="alert ${a.priority === 'high' ? 'alert-ok' : ''}" style="background:var(--bg-1);">
+      <strong>📢 ${a.title}</strong> — <span style="color:var(--text-1);">${a.body}</span>
+    </div>
+  `).join("");
+}
+
+function renderExpList() {
+  const q = (document.getElementById("expSearch").value || "").toLowerCase();
+  const list = document.getElementById("expList");
+  const exps = (HUB.experiments || []).filter(e => e.title.toLowerCase().includes(q) || String(e.id).includes(q));
+  list.innerHTML = exps.map(e => {
+    const done = (PROGRESS.completed_experiments || []).includes(e.id);
+    const active = e.id === CURRENT_EXP_ID;
+    return `
+      <button onclick="selectExp(${e.id})" class="btn" style="justify-content:space-between;text-align:left;${active ? 'border-color:var(--cyan);background:rgba(0,212,255,0.1);' : ''}">
+        <span><strong class="mono">${String(e.id).padStart(2,'0')}.</strong> ${e.title}</span>
+        <span>${done ? '✅' : ''}</span>
+      </button>
+    `;
+  }).join("");
+}
+
+function selectExp(id) {
+  CURRENT_EXP_ID = id;
+  SIM_INPUTS = {};
+  clearInterval(SIM_TIMER);
+  renderExpList();
+  const exp = (HUB.experiments || []).find(e => e.id === id);
+  if (!exp) return;
+
+  const inputs = (exp.io || []).filter(x => x.address.toUpperCase().startsWith("I"));
+  const outputs = (exp.io || []).filter(x => x.address.toUpperCase().startsWith("Q"));
+  inputs.forEach(i => { SIM_INPUTS[i.address] = false; });
+
+  const done = (PROGRESS.completed_experiments || []).includes(id);
+  const card = document.getElementById("expDetailCard");
+  card.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;">
+      <div>
+        <span class="badge">${exp.category} · EXP ${String(exp.id).padStart(2,'0')}</span>
+        <h2 style="margin-top:.4rem;">${exp.title}</h2>
+      </div>
+      <button class="btn ${done ? 'btn-green' : 'btn-primary'}" onclick="toggleExpDone(${exp.id})">
+        ${done ? '✅ Completed (Saved in Drive)' : 'Mark Experiment Completed'}
+      </button>
+    </div>
+
+    <p style="color:var(--text-1);margin-bottom:1rem;"><strong>Task:</strong> ${exp.task}</p>
+
+    <!-- Live Interactive PLC Simulator -->
+    <div class="sim-rack" style="margin-bottom:1.25rem;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem;flex-wrap:wrap;gap:.5rem;">
+        <span style="color:var(--cyan);font-weight:700;">⚡ LIVE S7-1500 LADDER &amp; I/O SIMULATOR</span>
+        <span style="color:var(--text-1);font-size:.78rem;">Click inputs below to energize PLC contacts</span>
+      </div>
+      <div style="margin-bottom:.65rem;font-size:.78rem;color:var(--amber);">DIGITAL INPUTS (24V DC FIELD):</div>
+      <div class="sim-io-row" id="simInputsRow"></div>
+      <div style="margin-bottom:.65rem;font-size:.78rem;color:var(--green);">PLC OUTPUT COILS (PIQ):</div>
+      <div class="sim-io-row" id="simOutputsRow"></div>
+      <div id="simVisualNote" style="font-size:.82rem;color:#94a3b8;margin-top:.5rem;"></div>
+    </div>
+
+    <div class="grid-2" style="gap:1rem;">
+      <div>
+        <h4 style="margin-bottom:.5rem;">📋 Sequence of Operation</h4>
+        <ol style="padding-left:1.2rem;color:var(--text-1);font-size:.88rem;">
+          ${(exp.sequence || []).map(s => `<li style="margin-bottom:.35rem;">${s}</li>`).join("")}
+        </ol>
+        ${(exp.commissioning || []).length ? `
+          <h4 style="margin:1rem 0 .5rem;">🔧 Commissioning Steps</h4>
+          <ul style="padding-left:1.2rem;color:var(--text-1);font-size:.86rem;">
+            ${exp.commissioning.map(c => `<li>${c}</li>`).join("")}
+          </ul>
+        ` : ""}
+      </div>
+      <div>
+        <h4 style="margin-bottom:.5rem;">🔌 Input / Output Addressing</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Address</th><th>Description</th></tr></thead>
+            <tbody>
+              ${(exp.io || []).map(r => `<tr><td class="mono" style="color:var(--cyan);">${r.address}</td><td>${r.description}</td></tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  `;
+  renderSimControls(exp, inputs, outputs);
+}
+
+function renderSimControls(exp, inputs, outputs) {
+  const inRow = document.getElementById("simInputsRow");
+  const outRow = document.getElementById("simOutputsRow");
+  inRow.innerHTML = inputs.length ? inputs.map(i => `
+    <button class="io-switch ${SIM_INPUTS[i.address] ? 'on' : ''}" onclick="toggleSimInput('${i.address}')">
+      <span class="led"></span>
+      <span>${i.address}: ${i.description}</span>
+    </button>
+  `).join("") : `<span style="color:var(--text-1);font-size:.82rem;">Digital inputs I0.0 / I0.1 simulated internally</span>`;
+
+  // Compute deterministic PLC logic per experiment pattern
+  const vals = Object.values(SIM_INPUTS);
+  const anyOn = vals.some(Boolean);
+  const allOn = vals.length > 0 && vals.every(Boolean);
+  let outStates = {};
+  outputs.forEach((o, idx) => {
+    if (exp.id === 1) { // Door Bell OR logic
+      outStates[o.address] = Boolean(SIM_INPUTS["I0.0"] || SIM_INPUTS["I0.1"]);
+    } else if (exp.id === 2) { // Switching of Lights
+      outStates[o.address] = idx === 0 ? Boolean(SIM_INPUTS["I0.0"]) : Boolean(SIM_INPUTS["I0.1"]);
+    } else if (exp.id === 3) { // Silo Control: I0.0 selector + I0.1 push button
+      if (idx === 0) outStates[o.address] = Boolean(SIM_INPUTS["I0.0"] && SIM_INPUTS["I0.1"]);
+      else outStates[o.address] = Boolean(!SIM_INPUTS["I0.0"] && SIM_INPUTS["I0.1"]);
+    } else if (exp.id === 4) { // 7-segment BCD 0..7
+      const b0 = SIM_INPUTS["I0.4"] ? 1 : 0;
+      const b1 = SIM_INPUTS["I0.3"] ? 2 : 0;
+      const b2 = SIM_INPUTS["I0.2"] ? 4 : 0;
+      const digit = b0 + b1 + b2;
+      const segMap = {
+        0:[1,1,1,1,1,1,0], 1:[0,1,1,0,0,0,0], 2:[1,1,0,1,1,0,1], 3:[1,1,1,1,0,0,1],
+        4:[0,1,1,0,0,1,1], 5:[1,0,1,1,0,1,1], 6:[1,0,1,1,1,1,1], 7:[1,1,1,0,0,0,0]
+      };
+      const arr = SIM_INPUTS["I0.0"] && !SIM_INPUTS["I0.1"] ? segMap[digit] : [0,0,0,0,0,0,0];
+      outStates[o.address] = Boolean(arr[idx]);
+      document.getElementById("simVisualNote").textContent = `7-Segment BCD Value: ${digit} (Press I0.0 START to illuminate segments)`;
+    } else {
+      const start = vals[0];
+      const stop = vals[1];
+      outStates[o.address] = Boolean(start && !stop && (idx === 0 || anyOn || allOn));
+    }
+  });
+
+  outRow.innerHTML = outputs.map(o => `
+    <div class="output-led-box ${outStates[o.address] ? 'on' : ''}">
+      <span class="led"></span>
+      <span>${o.address}: ${o.description}</span>
+    </div>
+  `).join("");
+}
+
+function toggleSimInput(addr) {
+  SIM_INPUTS[addr] = !SIM_INPUTS[addr];
+  const exp = (HUB.experiments || []).find(e => e.id === CURRENT_EXP_ID);
+  const inputs = (exp.io || []).filter(x => x.address.toUpperCase().startsWith("I"));
+  const outputs = (exp.io || []).filter(x => x.address.toUpperCase().startsWith("Q"));
+  renderSimControls(exp, inputs, outputs);
+}
+
+function toggleExpDone(id) {
+  const arr = new Set(PROGRESS.completed_experiments || []);
+  if (arr.has(id)) arr.delete(id); else arr.add(id);
+  PROGRESS.completed_experiments = Array.from(arr);
+  saveProgress().then(() => { renderExpList(); selectExp(id); });
+}
+
+function renderTrainingDays() {
+  const cont = document.getElementById("daysContainer");
+  const decks = HUB.decks || [];
+  cont.innerHTML = (HUB.training_schedule || []).map((r, idx) => {
+    const dayNum = idx + 1;
+    const done = (PROGRESS.completed_days || []).includes(dayNum);
+    const deck = decks.find(d => d.day === dayNum);
+    return `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;">
+          <span class="badge">${r.day}</span>
+          <button class="btn btn-sm ${done ? 'btn-green' : ''}" onclick="toggleDayDone(${dayNum})">
+            ${done ? '✅ Day Completed' : 'Mark Complete'}
+          </button>
+        </div>
+        <h3 style="margin-bottom:.5rem;">${r.focus}</h3>
+        <p style="font-size:.86rem;color:var(--text-1);margin-bottom:.4rem;"><strong>Morning Theory:</strong> ${r.morning}</p>
+        <p style="font-size:.86rem;color:var(--text-1);margin-bottom:.75rem;"><strong>Afternoon Lab:</strong> ${r.afternoon}</p>
+        ${deck ? `
+          <details>
+            <summary style="cursor:pointer;color:var(--cyan);font-size:.84rem;font-weight:600;">
+              📑 View Slide Deck Outline (${deck.slide_count} slides · ${deck.filename})
+            </summary>
+            <ol style="margin-top:.5rem;padding-left:1.2rem;font-size:.8rem;color:var(--text-1);max-height:200px;overflow-y:auto;">
+              ${deck.slides.slice(0, 18).map(s => `<li><strong>${s.title}</strong> ${s.snippet ? '— ' + s.snippet : ''}</li>`).join("")}
+            </ol>
+          </details>
+        ` : ""}
+      </div>
+    `;
+  }).join("");
+}
+
+function toggleDayDone(d) {
+  const arr = new Set(PROGRESS.completed_days || []);
+  if (arr.has(d)) arr.delete(d); else arr.add(d);
+  PROGRESS.completed_days = Array.from(arr);
+  saveProgress().then(renderTrainingDays);
+}
+
+function renderVideos() {
+  const g = document.getElementById("stuVideosGrid");
+  g.innerHTML = (HUB.videos || []).map(v => {
+    const watched = (PROGRESS.watched_videos || []).includes(v.id);
+    return `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;">
+          <span class="badge">${v.module}</span>
+          <button class="btn btn-sm ${watched ? 'btn-green' : ''}" onclick="toggleVideoWatched('${v.id}')">
+            ${watched ? '✅ Watched' : 'Mark Watched'}
+          </button>
+        </div>
+        <h3 style="margin-bottom:.6rem;font-size:1.05rem;">${v.title}</h3>
+        <video class="video-frame" controls preload="metadata" poster="${v.poster_url}" onended="markVideoAuto('${v.id}')">
+          <source src="${v.video_url}" type="video/mp4" />
+          <track label="English Captions" kind="subtitles" srclang="en" src="${v.vtt_url}" default />
+        </video>
+        <p style="font-size:.82rem;color:var(--text-1);margin-top:.6rem;">${v.transcript}</p>
+      </div>
+    `;
+  }).join("");
+}
+
+function toggleVideoWatched(vid) {
+  const arr = new Set(PROGRESS.watched_videos || []);
+  if (arr.has(vid)) arr.delete(vid); else arr.add(vid);
+  PROGRESS.watched_videos = Array.from(arr);
+  saveProgress().then(renderVideos);
+}
+
+function markVideoAuto(vid) {
+  const arr = new Set(PROGRESS.watched_videos || []);
+  if (!arr.has(vid)) {
+    arr.add(vid);
+    PROGRESS.watched_videos = Array.from(arr);
+    saveProgress().then(renderVideos);
+  }
+}
+
+function renderOpcTags() {
+  const tags = HUB.opcua_tags || [];
+  document.getElementById("opcCount").textContent = tags.length;
+  const q = (document.getElementById("opcSearch").value || "").toLowerCase();
+  const dt = document.getElementById("opcTypeFilter").value;
+  const filtered = tags.filter(t =>
+    (!q || t.name.toLowerCase().includes(q) || t.node_id.toLowerCase().includes(q)) &&
+    (!dt || t.data_type === dt)
+  ).slice(0, 120);
+  document.getElementById("opcTableBody").innerHTML = filtered.map(t => `
+    <tr>
+      <td class="mono" style="color:var(--green);">${t.name}</td>
+      <td class="mono" style="color:var(--text-1);">${t.node_id}</td>
+      <td><span class="badge">${t.data_type}</span></td>
+    </tr>
+  `).join("");
+}
+
+function renderTiaProjects() {
+  const projs = HUB.tia_projects || [];
+  document.getElementById("tiaCount").textContent = projs.length;
+  document.getElementById("tiaGrid").innerHTML = projs.map(p => `
+    <div class="stat-box">
+      <strong style="font-size:.95rem;">${p.folder}</strong>
+      <span class="mono">${p.project_file}</span>
+    </div>
+  `).join("");
+}
+
+function renderDocs() {
+  document.getElementById("docsList").innerHTML = (HUB.docs || []).map(d => `
+    <div class="card" style="padding:.85rem;display:flex;justify-content:space-between;align-items:center;gap:.75rem;">
+      <div>
+        <strong>${d.label}</strong><br/>
+        <small class="mono" style="color:var(--text-1);">${d.filename} · ${d.size_kb} KB</small>
+      </div>
+      <a class="btn btn-sm btn-primary" href="${d.url}" target="_blank">Open PDF ↗</a>
+    </div>
+  `).join("");
+}
+
+function runPidSim() {
+  const Kp = parseFloat(document.getElementById("pidKp").value);
+  const Ki = parseFloat(document.getElementById("pidKi").value);
+  const Kd = parseFloat(document.getElementById("pidKd").value);
+  const sp = parseFloat(document.getElementById("pidSp").value);
+  document.getElementById("valKp").textContent = Kp.toFixed(1);
+  document.getElementById("valKi").textContent = Ki.toFixed(2);
+  document.getElementById("valKd").textContent = Kd.toFixed(2);
+  document.getElementById("valSp").textContent = sp;
+
+  const dt = 0.1, steps = 150;
+  let pv = 0, vel = 0, integral = 0, prevErr = sp;
+  const labels = [], pvArr = [], spArr = [];
+  let maxPv = 0, riseIdx = null, settleIdx = steps - 1;
+
+  for (let i = 0; i < steps; i++) {
+    const t = +(i * dt).toFixed(1);
+    const err = sp - pv;
+    integral += err * dt;
+    const deriv = (err - prevErr) / dt;
+    prevErr = err;
+    const u = Kp * err + Ki * integral + Kd * deriv;
+    // Second-order plant dynamics
+    const accel = (u * 0.45 - 1.3 * vel - pv) * 0.9;
+    vel += accel * dt;
+    pv += vel * dt;
+    pv = Math.max(0, Math.min(130, pv));
+    if (pv > maxPv) maxPv = pv;
+    if (riseIdx === null && pv >= 0.9 * sp) riseIdx = i;
+    labels.push(t + "s");
+    pvArr.push(+pv.toFixed(2));
+    spArr.push(sp);
+  }
+  for (let i = steps - 1; i >= 0; i--) {
+    if (Math.abs(pvArr[i] - sp) > sp * 0.03) { settleIdx = i + 1; break; }
+    settleIdx = i;
+  }
+
+  const overshoot = Math.max(0, ((maxPv - sp) / sp) * 100);
+  const ssErr = Math.abs(sp - pvArr[steps - 1]);
+  document.getElementById("mRise").textContent = riseIdx !== null ? (riseIdx * dt).toFixed(1) + "s" : ">15s";
+  document.getElementById("mOver").textContent = overshoot.toFixed(1) + "%";
+  document.getElementById("mSettle").textContent = (settleIdx * dt).toFixed(1) + "s";
+  document.getElementById("mErr").textContent = ssErr.toFixed(2) + "%";
+
+  const ctx = document.getElementById("pidChart").getContext("2d");
+  if (PID_CHART) PID_CHART.destroy();
+  PID_CHART = new Chart(ctx, {
+    type: "line",
+    data: {
+      labels,
+      datasets: [
+        { label: "Process Variable (PV %)", data: pvArr, borderColor: "#00ff88", tension: 0.25, pointRadius: 0, borderWidth: 2.5 },
+        { label: "Setpoint (SP %)", data: spArr, borderColor: "#ffaa00", borderDash: [6, 4], pointRadius: 0, borderWidth: 2 },
+      ],
+    },
+    options: {
+      animation: false,
+      scales: {
+        x: { ticks: { maxTicksLimit: 8, color: "#9fb0c7" }, grid: { color: "rgba(255,255,255,0.06)" } },
+        y: { min: 0, max: 110, ticks: { color: "#9fb0c7" }, grid: { color: "rgba(255,255,255,0.06)" } },
+      },
+      plugins: { legend: { labels: { color: "#eef4fb" } } },
+    },
+  });
+}
+
+document.addEventListener("DOMContentLoaded", loadStudentHub);
+</script>
+{% endblock %}

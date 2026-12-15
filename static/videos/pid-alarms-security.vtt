@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00.000 --> 00:07.692
+In continuous process plants such as our Reaction Vessel and Tank Level Trainer, a PID controller continuously minimizes the error between setpoint and process variable.
+
+00:07.692 --> 00:15.385
+Proportional gain drives speed, integral action removes steady state offset, and derivative gain damps overshoot.
+
+00:15.385 --> 00:23.077
+ISA 18.
+
+00:23.077 --> 00:30.770
+2 alarm tiers from Low Low to High High protect operators from alarm floods.
+
+00:30.770 --> 00:38.462
+Finally, IEC 62443 zones and conduits enforce a strict DMZ firewall so enterprise IT traffic never reaches safety critical PLC logic.
+

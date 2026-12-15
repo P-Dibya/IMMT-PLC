@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+ENV/
+
+# Secrets & environment
+.env
+.env.*
+data/.app_secret
+
+# Runtime staging & temp files
+data/.sync_staging/
+data/*.tmp
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

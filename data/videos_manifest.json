@@ -1,0 +1,46 @@
+[
+  {
+    "id": "plc-scan-ladder",
+    "title": "PLC Scan Cycle, Hardware & Seal-In Ladder Logic",
+    "module": "Day 1 \u00b7 CSIR-IMMT Foundations",
+    "duration_sec": 43.3,
+    "size_mb": 0.75,
+    "video_url": "/static/videos/plc_scan_and_ladder.mp4",
+    "poster_url": "/static/images/poster_plc_scan.png",
+    "vtt_url": "/static/videos/plc-scan-ladder.vtt",
+    "transcript": "Welcome to CSIR IMMT Industrial Automation Training. Every PLC operates on a deterministic cyclic scan engine. First, the CPU reads 24 volt DC field sensors such as Start I0.0 and Stop I0.1 into the process image input table. Second, OB1 executes Ladder Logic rungs from left to right. When Start closes, output coil Q0.0 energizes and seals itself in parallel, keeping the circuit latched even after the push button is released. Finally, the CPU updates physical output modules to drive industrial actuators safely."
+  },
+  {
+    "id": "star-delta-motor",
+    "title": "3-Phase Star-Delta Starter & Sequential Interlocking",
+    "module": "Day 2 \u00b7 Exp 05, 06 & 07 Motor Control",
+    "duration_sec": 38.9,
+    "size_mb": 0.74,
+    "video_url": "/static/videos/star_delta_motor_control.mp4",
+    "poster_url": "/static/images/poster_star_delta.png",
+    "vtt_url": "/static/videos/star-delta-motor.vtt",
+    "transcript": "Direct on line starting of large three-phase induction motors draws up to six hundred percent locked rotor current. In Experiment six, the Star Delta starter solves this in two stages. First, main contactor K1 and star contactor K2 close, reducing phase voltage and cutting starting current to one third. After the IEC TON timer expires, a critical fifty millisecond interlock gap ensures K2 opens completely before Delta contactor K3 closes, preventing a catastrophic phase short circuit. The motor then runs continuously in Delta at rated torque."
+  },
+  {
+    "id": "scada-opcua-hmi",
+    "title": "SCADA Architecture, OPC UA Tags & ISA-101 HMI",
+    "module": "Day 3 & 4 \u00b7 S7-1500 OPC UA Integration",
+    "duration_sec": 39.5,
+    "size_mb": 0.87,
+    "video_url": "/static/videos/scada_opcua_architecture.mp4",
+    "poster_url": "/static/images/poster_scada_opcua.png",
+    "vtt_url": "/static/videos/scada-opcua-hmi.vtt",
+    "transcript": "Modern SCADA systems bridge the plant floor to supervisory control rooms using OPC UA. Inside the Siemens S7 1500 PLC, process variables such as analog input AI zero value and manual control valve command b CV1 Open Man are published under namespace three. OPC UA secures telemetry with X509 certificates and encrypted sessions over TCP port 4840. The SCADA Master Terminal Unit subscribes to these tags and renders clean ISA 101 high performance tank mimics, alarms, and historical trends."
+  },
+  {
+    "id": "pid-alarms-security",
+    "title": "PID Closed-Loop Control, ISA-18.2 Alarms & OT Security",
+    "module": "Day 5 \u00b7 Capstone & IEC 62443 Defense",
+    "duration_sec": 38.5,
+    "size_mb": 0.69,
+    "video_url": "/static/videos/pid_alarms_ot_security.mp4",
+    "poster_url": "/static/images/poster_pid_security.png",
+    "vtt_url": "/static/videos/pid-alarms-security.vtt",
+    "transcript": "In continuous process plants such as our Reaction Vessel and Tank Level Trainer, a PID controller continuously minimizes the error between setpoint and process variable. Proportional gain drives speed, integral action removes steady state offset, and derivative gain damps overshoot. ISA 18.2 alarm tiers from Low Low to High High protect operators from alarm floods. Finally, IEC 62443 zones and conduits enforce a strict DMZ firewall so enterprise IT traffic never reaches safety critical PLC logic."
+  }
+]

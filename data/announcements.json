@@ -1,0 +1,20 @@
+{
+  "items": [
+    {
+      "id": "ann-1",
+      "title": "Welcome to CSIR-IMMT 5-Day PLC & SCADA Portal",
+      "body": "All 19 Static Kit experiments, 449 S7-1500 OPC UA tags, and 4 AI PLC training videos are now live and synced with our 5 TB Google Drive vault.",
+      "author": "Dibyajyoti Sahoo (Admin)",
+      "created_at": "2026-12-15T13:31:58.923596Z",
+      "priority": "high"
+    },
+    {
+      "id": "ann-2",
+      "title": "Exp 06 Star-Delta Interlock Safety Reminder",
+      "body": "Verify the 50ms timer deadband between Star contactor K2 (Q0.1) and Delta contactor K3 (Q0.2) in the Student Ladder Simulator before hardware commissioning.",
+      "author": "Dibyajyoti Sahoo (Admin)",
+      "created_at": "2026-12-15T13:31:58.923596Z",
+      "priority": "normal"
+    }
+  ]
+}

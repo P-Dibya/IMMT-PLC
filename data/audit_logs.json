@@ -1,0 +1,237 @@
+{
+  "events": [
+    {
+      "id": "evt-53e9a429",
+      "timestamp": "2026-12-15T13:44:10.757651Z",
+      "actor": "sahoodebuna78@gmail.com",
+      "role": "admin",
+      "action": "ADMIN_LOGIN_SUCCESS",
+      "ip": "127.0.0.1",
+      "detail": "Admin signed into Command Center"
+    },
+    {
+      "id": "evt-29bd3fe9",
+      "timestamp": "2026-12-15T13:44:10.623591Z",
+      "actor": "verify_test_stu@example.com",
+      "role": "student",
+      "action": "ACCOUNT_SELF_DELETED",
+      "ip": "127.0.0.1",
+      "detail": "Student exercised GDPR erasure right"
+    },
+    {
+      "id": "evt-7364e58c",
+      "timestamp": "2026-12-15T13:44:10.528154Z",
+      "actor": "verify_test_stu@example.com",
+      "role": "student",
+      "action": "STUDENT_REGISTERED",
+      "ip": "127.0.0.1",
+      "detail": "New student Verify Test Student saved to Google Drive DB"
+    },
+    {
+      "id": "evt-5b25ee8f",
+      "timestamp": "2026-12-15T13:44:10.382416Z",
+      "actor": "student01@csir-immt.in",
+      "role": "student",
+      "action": "ADMIN_LOGIN_BLOCKED",
+      "ip": "127.0.0.1",
+      "detail": "Student attempted login via Admin window"
+    },
+    {
+      "id": "evt-990d65a1",
+      "timestamp": "2026-12-15T13:43:58.168248Z",
+      "actor": "verify_test_stu@example.com",
+      "role": "student",
+      "action": "STUDENT_REGISTERED",
+      "ip": "127.0.0.1",
+      "detail": "New student Verify Test Student saved to Google Drive DB"
+    },
+    {
+      "id": "evt-6557a8c3",
+      "timestamp": "2026-12-15T13:43:31.613659Z",
+      "actor": "student01@csir-immt.in",
+      "role": "student",
+      "action": "ADMIN_LOGIN_BLOCKED",
+      "ip": "127.0.0.1",
+      "detail": "Student attempted login via Admin window"
+    },
+    {
+      "id": "evt-93f95a90",
+      "timestamp": "2026-12-15T13:42:49.347341Z",
+      "actor": "verify_test_stu@example.com",
+      "role": "student",
+      "action": "ACCOUNT_SELF_DELETED",
+      "ip": "127.0.0.1",
+      "detail": "Student exercised GDPR erasure right"
+    },
+    {
+      "id": "evt-5423f0bc",
+      "timestamp": "2026-12-15T13:42:28.309067Z",
+      "actor": "verify_test_stu@example.com",
+      "role": "student",
+      "action": "STUDENT_REGISTERED",
+      "ip": "127.0.0.1",
+      "detail": "New student Verify Test Student saved to Google Drive DB"
+    },
+    {
+      "id": "evt-6d0dece8",
+      "timestamp": "2026-12-15T13:42:23.076458Z",
+      "actor": "student01@csir-immt.in",
+      "role": "student",
+      "action": "ADMIN_LOGIN_BLOCKED",
+      "ip": "127.0.0.1",
+      "detail": "Student attempted login via Admin window"
+    },
+    {
+      "id": "evt-d92d026c",
+      "timestamp": "2026-12-15T13:42:16.549126Z",
+      "actor": "student01@csir-immt.in",
+      "role": "student",
+      "action": "STUDENT_LOGIN_SUCCESS",
+      "ip": "127.0.0.1",
+      "detail": "Student student01 logged in"
+    },
+    {
+      "id": "evt-5e42db04",
+      "timestamp": "2026-12-15T13:42:00.387429Z",
+      "actor": "student01@csir-immt.in",
+      "role": "student",
+      "action": "STUDENT_LOGIN_SUCCESS",
+      "ip": "127.0.0.1",
+      "detail": "Student student01 logged in"
+    },
+    {
+      "id": "evt-7026f32f",
+      "timestamp": "2026-12-15T13:41:46.114210Z",
+      "actor": "student01@csir-immt.in",
+      "role": "student",
+      "action": "STUDENT_LOGIN_SUCCESS",
+      "ip": "127.0.0.1",
+      "detail": "Student student01 logged in"
+    },
+    {
+      "id": "evt-2a9725c0",
+      "timestamp": "2026-12-15T13:41:39.270703Z",
+      "actor": "student01@csir-immt.in",
+      "role": "student",
+      "action": "STUDENT_LOGIN_SUCCESS",
+      "ip": "127.0.0.1",
+      "detail": "Student student01 logged in"
+    },
+    {
+      "id": "evt-4f48eb24",
+      "timestamp": "2026-12-15T13:41:03.720506Z",
+      "actor": "student01@csir-immt.in",
+      "role": "student",
+      "action": "STUDENT_LOGIN_SUCCESS",
+      "ip": "127.0.0.1",
+      "detail": "Student student01 logged in"
+    },
+    {
+      "id": "evt-dadf5c9c",
+      "timestamp": "2026-12-15T13:40:11.445068Z",
+      "actor": "student01@csir-immt.in",
+      "role": "student",
+      "action": "STUDENT_LOGIN_SUCCESS",
+      "ip": "127.0.0.1",
+      "detail": "Student student01 logged in"
+    },
+    {
+      "id": "evt-e186f9da",
+      "timestamp": "2026-12-15T13:39:28.334061Z",
+      "actor": "sahoodebuna78@gmail.com",
+      "role": "admin",
+      "action": "ADMIN_LOGIN_SUCCESS",
+      "ip": "127.0.0.1",
+      "detail": "Admin signed into Command Center"
+    },
+    {
+      "id": "evt-eb26d017",
+      "timestamp": "2026-12-15T13:39:28.201889Z",
+      "actor": "verify_test_stu@example.com",
+      "role": "student",
+      "action": "ACCOUNT_SELF_DELETED",
+      "ip": "127.0.0.1",
+      "detail": "Student exercised GDPR erasure right"
+    },
+    {
+      "id": "evt-da72eef8",
+      "timestamp": "2026-12-15T13:39:27.939658Z",
+      "actor": "verify_test_stu@example.com",
+      "role": "student",
+      "action": "STUDENT_REGISTERED",
+      "ip": "127.0.0.1",
+      "detail": "New student Verify Test Student saved to Google Drive DB"
+    },
+    {
+      "id": "evt-f2f30f45",
+      "timestamp": "2026-12-15T13:39:27.710018Z",
+      "actor": "student01@csir-immt.in",
+      "role": "student",
+      "action": "ADMIN_LOGIN_BLOCKED",
+      "ip": "127.0.0.1",
+      "detail": "Student attempted login via Admin window"
+    },
+    {
+      "id": "evt-fa3ae327",
+      "timestamp": "2026-12-15T13:38:21.428971Z",
+      "actor": "sahoodebuna78@gmail.com",
+      "role": "admin",
+      "action": "ADMIN_LOGIN_SUCCESS",
+      "ip": "127.0.0.1",
+      "detail": "Admin signed into Command Center"
+    },
+    {
+      "id": "evt-1d5fd5cb",
+      "timestamp": "2026-12-15T13:37:29.462161Z",
+      "actor": "student01@csir-immt.in",
+      "role": "student",
+      "action": "STUDENT_LOGIN_SUCCESS",
+      "ip": "127.0.0.1",
+      "detail": "Student student01 logged in"
+    },
+    {
+      "id": "evt-e1740417",
+      "timestamp": "2026-12-15T13:35:22.123493Z",
+      "actor": "sahoodebuna78@gmail.com",
+      "role": "admin",
+      "action": "ADMIN_LOGIN_SUCCESS",
+      "ip": "127.0.0.1",
+      "detail": "Admin signed into Command Center"
+    },
+    {
+      "id": "evt-07615ac7",
+      "timestamp": "2026-12-15T13:35:21.993037Z",
+      "actor": "verify_test_stu@example.com",
+      "role": "student",
+      "action": "ACCOUNT_SELF_DELETED",
+      "ip": "127.0.0.1",
+      "detail": "Student exercised GDPR erasure right"
+    },
+    {
+      "id": "evt-9ad085cd",
+      "timestamp": "2026-12-15T13:35:11.618023Z",
+      "actor": "verify_test_stu@example.com",
+      "role": "student",
+      "action": "STUDENT_REGISTERED",
+      "ip": "127.0.0.1",
+      "detail": "New student Verify Test Student saved to Google Drive DB"
+    },
+    {
+      "id": "evt-40c56324",
+      "timestamp": "2026-12-15T13:35:06.378890Z",
+      "actor": "student01@csir-immt.in",
+      "role": "student",
+      "action": "ADMIN_LOGIN_BLOCKED",
+      "ip": "127.0.0.1",
+      "detail": "Student attempted login via Admin window"
+    },
+    {
+      "id": "evt-21bad9c6",
+      "timestamp": "2026-12-15T13:34:00.350003Z",
+      "actor": "system",
+      "role": "admin",
+      "action": "DRIVE_DB_INITIALIZED",
+      "detail": "Initialized 5 TB Google Drive database, seeded credentials, and uploaded AI PLC videos + lab PDFs."
+    }
+  ]
+}

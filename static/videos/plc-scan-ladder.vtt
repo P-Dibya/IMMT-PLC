@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00.000 --> 00:04.812
+Welcome to CSIR IMMT Industrial Automation Training.
+
+00:04.812 --> 00:09.625
+Every PLC operates on a deterministic cyclic scan engine.
+
+00:09.625 --> 00:14.437
+First, the CPU reads 24 volt DC field sensors such as Start I0.
+
+00:14.437 --> 00:19.250
+0 and Stop I0.
+
+00:19.250 --> 00:24.062
+1 into the process image input table.
+
+00:24.062 --> 00:28.875
+Second, OB1 executes Ladder Logic rungs from left to right.
+
+00:28.875 --> 00:33.687
+When Start closes, output coil Q0.
+
+00:33.687 --> 00:38.499
+0 energizes and seals itself in parallel, keeping the circuit latched even after the push button is released.
+
+00:38.499 --> 00:43.312
+Finally, the CPU updates physical output modules to drive industrial actuators safely.
+

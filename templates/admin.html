@@ -1,0 +1,318 @@
+{% extends "base.html" %}
+{% block title %}Admin Command Center · 5 TB Google Drive & User Control{% endblock %}
+
+{% block content %}
+<div class="container section" style="padding-top:2rem;">
+  <!-- Header -->
+  <div class="card" style="margin-bottom:1.25rem;border-color:rgba(255,170,0,.45);display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;">
+    <div>
+      <span class="badge badge-amber">LAYER 3 · ADMIN COMMAND CENTER</span>
+      <h1 style="font-size:1.6rem;margin-top:.4rem;">Administrator &amp; 5 TB Drive Vault Console</h1>
+      <p style="color:var(--text-1);font-size:.86rem;">
+        Signed in as <strong>{{ admin.full_name }}</strong> (<code class="mono">{{ admin.email }}</code>)
+      </p>
+    </div>
+    <div style="display:flex;gap:.6rem;flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="syncDriveNow()">🔄 Sync All to Google Drive</button>
+      <button class="btn btn-green" onclick="backupDriveNow()">💾 Create Drive Backup</button>
+      <a href="/student" class="btn">🎓 Preview Student Hub</a>
+    </div>
+  </div>
+
+  <!-- Stats Strip -->
+  <div class="grid-4" style="margin-bottom:1.25rem;">
+    <div class="stat-box"><strong id="admStudents">--</strong><span>Registered Students</span></div>
+    <div class="stat-box"><strong id="admDriveUsed">--</strong><span>Drive Used (<span id="admDriveLimit">5120.0 GB</span>)</span></div>
+    <div class="stat-box"><strong id="admExpCount">19</strong><span>Static Kit Experiments</span></div>
+    <div class="stat-box"><strong id="admVidCount">4</strong><span>AI PLC Videos on Drive</span></div>
+  </div>
+
+  <div class="tabs" id="adminTabs">
+    <button class="tab-btn active" onclick="openAdmTab('adm-users', this)">👥 Student &amp; User Credentials</button>
+    <button class="tab-btn" onclick="openAdmTab('adm-drive', this)">☁️ 5 TB Google Drive Vault</button>
+    <button class="tab-btn" onclick="openAdmTab('adm-audit', this)">🛡️ Security Audit Logs</button>
+    <button class="tab-btn" onclick="openAdmTab('adm-consents', this)">🍪 Cookie Consent Records</button>
+    <button class="tab-btn" onclick="openAdmTab('adm-announce', this)">📢 Announcements</button>
+  </div>
+
+  <!-- TAB 1: User & Credential Manager -->
+  <div id="adm-users" class="adm-panel">
+    <div class="grid-2" style="grid-template-columns:1.35fr 0.65fr;align-items:start;">
+      <div class="card">
+        <h3 style="margin-bottom:.75rem;">User Accounts (Persisted in Drive <code class="mono">users.json</code>)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Name / Email</th><th>Role &amp; Batch</th><th>Progress</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="admUsersBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:.75rem;">➕ Create Student / Admin Account</h3>
+        <form id="createUserForm">
+          <div class="form-group"><label>Full Name</label><input class="input" id="nuName" required /></div>
+          <div class="form-group"><label>Username</label><input class="input" id="nuUser" required /></div>
+          <div class="form-group"><label>Email</label><input class="input" id="nuEmail" type="email" required /></div>
+          <div class="form-group"><label>Batch</label><input class="input" id="nuBatch" value="IMMT-2026-Batch-A" /></div>
+          <div class="form-group">
+            <label>Role</label>
+            <select id="nuRole">
+              <option value="student">Student</option>
+              <option value="admin">Administrator</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Initial Password (scrypt hashed)</label><input class="input" id="nuPass" type="password" minlength="6" required /></div>
+          <button class="btn btn-green" style="width:100%;" type="submit">Save User to Google Drive</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: 5 TB Drive Vault -->
+  <div id="adm-drive" class="adm-panel" style="display:none;">
+    <div class="card" id="driveVaultCard">Loading Google Drive status...</div>
+  </div>
+
+  <!-- TAB 3: Security Audit Logs -->
+  <div id="adm-audit" class="adm-panel" style="display:none;">
+    <div class="card">
+      <h3 style="margin-bottom:.75rem;">Security &amp; Authentication Audit Trail</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Timestamp</th><th>Actor</th><th>Role</th><th>Action</th><th>Detail</th></tr></thead>
+          <tbody id="admAuditBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: Cookie Consents -->
+  <div id="adm-consents" class="adm-panel" style="display:none;">
+    <div class="card">
+      <h3 style="margin-bottom:.75rem;">Cookie &amp; Privacy Consent Records</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Timestamp</th><th>User</th><th>Essential</th><th>Functional</th><th>Analytics</th><th>Source</th></tr></thead>
+          <tbody id="admConsentBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 5: Announcements -->
+  <div id="adm-announce" class="adm-panel" style="display:none;">
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="margin-bottom:.75rem;">Publish Notice to Student Hub</h3>
+        <form id="announceForm">
+          <div class="form-group"><label>Title</label><input class="input" id="annTitle" required /></div>
+          <div class="form-group"><label>Priority</label><select id="annPrio"><option value="normal">Normal</option><option value="high">High</option></select></div>
+          <div class="form-group"><label>Message</label><textarea id="annBody" rows="4" required></textarea></div>
+          <button class="btn btn-primary" type="submit">Publish &amp; Sync to Drive</button>
+        </form>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:.75rem;">Active Announcements</h3>
+        <div id="admAnnList" style="display:flex;flex-direction:column;gap:.6rem;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function openAdmTab(id, btn) {
+  document.querySelectorAll(".adm-panel").forEach(p => p.style.display = "none");
+  document.getElementById(id).style.display = "block";
+  document.querySelectorAll("#adminTabs .tab-btn").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+}
+
+async function loadAdminDashboard() {
+  const res = await fetch("/api/admin/dashboard");
+  const data = await res.json();
+  if (!data.success) return;
+
+  const ds = data.drive_status || {};
+  const q = ds.quota || {};
+  document.getElementById("admStudents").textContent = data.stats.students_count;
+  document.getElementById("admDriveUsed").textContent = q.used || "31.9 GB";
+  document.getElementById("admDriveLimit").textContent = q.limit || "5120.0 GB";
+  document.getElementById("admExpCount").textContent = data.stats.experiments_count;
+  document.getElementById("admVidCount").textContent = data.stats.videos_count;
+
+  document.getElementById("admUsersBody").innerHTML = (data.users || []).map(u => `
+    <tr>
+      <td><strong>${u.full_name}</strong><br/><small class="mono" style="color:var(--text-1);">${u.email} (@${u.username})</small></td>
+      <td><span class="badge ${u.role === 'admin' ? 'badge-amber' : ''}">${u.role}</span><br/><small>${u.batch || ''}</small></td>
+      <td class="mono" style="font-size:.8rem;">${u.completed_experiments_count || 0}/19 labs · ${u.watched_videos_count || 0} vids</td>
+      <td><span class="badge ${u.status === 'active' ? 'badge-green' : 'badge-red'}">${u.status}</span></td>
+      <td style="display:flex;gap:.35rem;flex-wrap:wrap;">
+        <button class="btn btn-sm" onclick="toggleUserStatus('${u.id}', '${u.status === 'active' ? 'suspended' : 'active'}')">
+          ${u.status === 'active' ? 'Suspend' : 'Activate'}
+        </button>
+        <button class="btn btn-sm" onclick="resetUserPass('${u.id}')">Reset PW</button>
+        <button class="btn btn-sm btn-danger" onclick="deleteUser('${u.id}')">Delete</button>
+      </td>
+    </tr>
+  `).join("");
+
+  document.getElementById("driveVaultCard").innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1rem;">
+      <div>
+        <h3>☁️ Google Drive 5 TB Storage Backend</h3>
+        <p style="color:var(--text-1);font-size:.88rem;">Account: <code class="mono">${ds.account}</code> · Root Folder: <a href="${ds.root_url}" target="_blank">${ds.root_folder_name} ↗</a></p>
+      </div>
+      <span class="badge badge-green">Quota: ${q.used || '31.9 GB'} / ${q.limit || '5120.0 GB'}</span>
+    </div>
+    ${ds.last_error ? `<div class="alert alert-err">Last Sync Notice: ${ds.last_error}</div>` : ''}
+    <div class="grid-2">
+      <div>
+        <h4 style="margin-bottom:.5rem;">JSON Database Tables in Drive <code class="mono">db/</code></h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>File</th><th>Drive ID</th><th>Last Synced</th></tr></thead>
+            <tbody>
+              ${Object.entries(ds.db_files || {}).map(([k, v]) => `
+                <tr><td class="mono">${k}</td><td class="mono" style="font-size:.76rem;">${v}</td><td class="mono" style="font-size:.76rem;">${(ds.last_sync || {})[k] || 'Synced'}</td></tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h4 style="margin-bottom:.5rem;">Uploaded Videos &amp; PDFs on Drive</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Asset</th><th>Drive File ID</th></tr></thead>
+            <tbody>
+              ${Object.entries(ds.videos || {}).map(([k, v]) => `<tr><td>🎬 ${k}</td><td class="mono" style="font-size:.76rem;">${v}</td></tr>`).join("")}
+              ${Object.entries(ds.docs || {}).map(([k, v]) => `<tr><td>📄 ${k}</td><td class="mono" style="font-size:.76rem;">${v}</td></tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("admAuditBody").innerHTML = (data.audit_logs || []).map(ev => `
+    <tr>
+      <td class="mono" style="font-size:.76rem;">${ev.timestamp}</td>
+      <td class="mono">${ev.actor}</td>
+      <td><span class="badge">${ev.role}</span></td>
+      <td class="mono" style="color:var(--cyan);">${ev.action}</td>
+      <td style="color:var(--text-1);">${ev.detail}</td>
+    </tr>
+  `).join("");
+
+  document.getElementById("admConsentBody").innerHTML = (data.consents || []).map(c => `
+    <tr>
+      <td class="mono" style="font-size:.76rem;">${c.updated_at}</td>
+      <td class="mono">${c.email}</td>
+      <td>✅</td>
+      <td>${c.functional ? '✅' : '❌'}</td>
+      <td>${c.analytics ? '✅' : '❌'}</td>
+      <td class="mono">${c.source}</td>
+    </tr>
+  `).join("");
+
+  document.getElementById("admAnnList").innerHTML = (data.announcements || []).map(a => `
+    <div class="card" style="padding:.85rem;">
+      <strong>${a.title}</strong>
+      <p style="font-size:.85rem;color:var(--text-1);margin-top:.25rem;">${a.body}</p>
+      <small class="mono" style="color:var(--text-2);">${a.created_at}</small>
+    </div>
+  `).join("");
+}
+
+document.getElementById("createUserForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const res = await fetch("/api/admin/users", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      full_name: document.getElementById("nuName").value,
+      username: document.getElementById("nuUser").value,
+      email: document.getElementById("nuEmail").value,
+      batch: document.getElementById("nuBatch").value,
+      role: document.getElementById("nuRole").value,
+      password: document.getElementById("nuPass").value,
+    }),
+  });
+  const data = await res.json();
+  if (res.ok && data.success) {
+    showToast("User created & saved to Google Drive!");
+    e.target.reset();
+    loadAdminDashboard();
+  } else {
+    showToast(data.error || "Failed to create user", "err");
+  }
+});
+
+async function toggleUserStatus(uid, status) {
+  const res = await fetch(`/api/admin/users/${uid}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ status }),
+  });
+  const data = await res.json();
+  if (res.ok) { showToast("Status updated in Drive"); loadAdminDashboard(); }
+  else showToast(data.error || "Failed", "err");
+}
+
+async function resetUserPass(uid) {
+  const pw = prompt("Enter new password (min 6 chars):");
+  if (!pw || pw.length < 6) return;
+  const res = await fetch(`/api/admin/users/${uid}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ new_password: pw }),
+  });
+  if (res.ok) showToast("Password scrypt-hashed & updated in Drive");
+}
+
+async function deleteUser(uid) {
+  if (!confirm("Delete this user from Google Drive database?")) return;
+  const res = await fetch(`/api/admin/users/${uid}`, { method: "DELETE" });
+  const data = await res.json();
+  if (res.ok) { showToast("User removed from Drive"); loadAdminDashboard(); }
+  else showToast(data.error || "Cannot delete", "err");
+}
+
+async function syncDriveNow() {
+  showToast("Syncing all tables to Google Drive...");
+  const res = await fetch("/api/admin/drive/sync", { method: "POST" });
+  if (res.ok) { showToast("Full Drive sync complete!"); loadAdminDashboard(); }
+}
+
+async function backupDriveNow() {
+  showToast("Creating backup snapshot in Drive...");
+  const res = await fetch("/api/admin/drive/backup", { method: "POST" });
+  const data = await res.json();
+  if (res.ok && data.success) {
+    showToast(`Backup ${data.snapshot} saved to Drive!`);
+    loadAdminDashboard();
+  }
+}
+
+document.getElementById("announceForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const res = await fetch("/api/admin/announcements", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      title: document.getElementById("annTitle").value,
+      priority: document.getElementById("annPrio").value,
+      body: document.getElementById("annBody").value,
+    }),
+  });
+  if (res.ok) { showToast("Announcement published!"); e.target.reset(); loadAdminDashboard(); }
+});
+
+document.addEventListener("DOMContentLoaded", loadAdminDashboard);
+</script>
+{% endblock %}

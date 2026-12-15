@@ -1,0 +1,61 @@
+{
+  "users": [
+    {
+      "id": "adm-d827c1af",
+      "username": "admin",
+      "email": "sahoodebuna78@gmail.com",
+      "full_name": "Dibyajyoti Sahoo (Admin)",
+      "role": "admin",
+      "department": "ICS / SCADA Security & PLC Engineering",
+      "batch": "CSIR-IMMT Faculty",
+      "status": "active",
+      "password_hash": "scrypt:32768:8:1$1pWgkHLtk9qlgQaJ$a39f073638c3c750d3820160e50e92177cafd10847b5073eac8320c57e1fb30853f9339674168662575fd88625b32b2585ae451625dbf0a96a074816dd7e0e75",
+      "created_at": "2026-12-15T13:31:58.923596Z",
+      "last_login": "2026-12-15T13:44:10.747911Z",
+      "cookie_consent": {
+        "essential": true,
+        "functional": true,
+        "analytics": true,
+        "updated_at": "2026-12-15T13:31:58.923596Z"
+      }
+    },
+    {
+      "id": "stu-fbc3c8bc",
+      "username": "student01",
+      "email": "student01@csir-immt.in",
+      "full_name": "Aarav Verma",
+      "role": "student",
+      "department": "Electronics & Instrumentation Engineering",
+      "batch": "IMMT-2026-Batch-A",
+      "status": "active",
+      "password_hash": "scrypt:32768:8:1$l9kqM4fddkvuQ7xH$0280c3db6f425e272f1fff01437c5df6733d6738b5e74145fbe140effe5586e2d5deef8c267965d82f50ff18521ea78a035cab855a7a5064a1006d3a58567fef",
+      "created_at": "2026-12-15T13:31:58.923596Z",
+      "last_login": "2026-12-15T13:42:16.534041Z",
+      "cookie_consent": {
+        "essential": true,
+        "functional": true,
+        "analytics": false,
+        "updated_at": "2026-12-15T13:31:58.923596Z"
+      }
+    },
+    {
+      "id": "stu-88dab487",
+      "username": "priya_plc",
+      "email": "priya.plc@csir-immt.in",
+      "full_name": "Priya Mishra",
+      "role": "student",
+      "department": "Electrical & Automation Engineering",
+      "batch": "IMMT-2026-Batch-A",
+      "status": "active",
+      "password_hash": "scrypt:32768:8:1$gNgZGZIkM54nI1yh$dcbd4ba2dc7db92b39d9dfdf2a6e3dfbd1d7ecf0e4ccdcbfc5e22afd1a8792a1fd6a0fdcd66aa427953491eda7b3148233dabed69d8229a3149516b103e1cf5d",
+      "created_at": "2026-12-15T13:31:58.923596Z",
+      "last_login": null,
+      "cookie_consent": {
+        "essential": true,
+        "functional": true,
+        "analytics": true,
+        "updated_at": "2026-12-15T13:31:58.923596Z"
+      }
+    }
+  ]
+}
