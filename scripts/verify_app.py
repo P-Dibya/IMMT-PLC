@@ -83,6 +83,13 @@ def main():
     assert "5120.0 GB" in adm["drive_status"]["quota"]["limit"]
     print("[PASS] Admin login, 5 TB Drive quota verified:", adm["drive_status"]["quota"]["limit"])
 
+    # 4b. Online surveillance & Git repo check
+    st, _, txt = req(opener, "/api/admin/surveillance")
+    surv = json.loads(txt)
+    assert st == 200 and surv["server"]["status"] == "ONLINE"
+    assert "IMMT-PLC" in surv["repo"]["repo_url"]
+    print("[PASS] Online surveillance & Git repo telemetry verified:", surv["repo"]["repo_url"])
+
     # 5. Video file stream check
     r = urllib.request.Request(BASE + "/static/videos/plc_scan_and_ladder.mp4")
     with urllib.request.urlopen(r, timeout=10) as vr:

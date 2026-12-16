@@ -29,6 +29,7 @@
 
   <div class="tabs" id="adminTabs">
     <button class="tab-btn active" onclick="openAdmTab('adm-users', this)">👥 Student &amp; User Credentials</button>
+    <button class="tab-btn" onclick="openAdmTab('adm-surv', this)">🛰️ Online Surveillance</button>
     <button class="tab-btn" onclick="openAdmTab('adm-drive', this)">☁️ 5 TB Google Drive Vault</button>
     <button class="tab-btn" onclick="openAdmTab('adm-audit', this)">🛡️ Security Audit Logs</button>
     <button class="tab-btn" onclick="openAdmTab('adm-consents', this)">🍪 Cookie Consent Records</button>
@@ -71,9 +72,63 @@
     </div>
   </div>
 
-  <!-- TAB 2: 5 TB Drive Vault -->
+  <!-- TAB 2: Online Surveillance & Git Repo Monitor -->
+  <div id="adm-surv" class="adm-panel" style="display:none;">
+    <div class="grid-4" style="margin-bottom:1.25rem;">
+      <div class="stat-box"><strong id="survStatus" style="color:var(--green);">ONLINE</strong><span>Service Status</span></div>
+      <div class="stat-box"><strong id="survUptime">--</strong><span>Server Uptime</span></div>
+      <div class="stat-box"><strong id="survReqs">--</strong><span>Monitored Requests</span></div>
+      <div class="stat-box"><strong id="survAlerts" style="color:var(--amber);">0</strong><span>Auth/403 Alerts</span></div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:1.25rem;">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.65rem;">
+          <h3>🔗 Connected GitHub Repository</h3>
+          <button class="btn btn-sm btn-primary" onclick="loadSurveillance()">↻ Refresh Live</button>
+        </div>
+        <div id="survRepoBox" style="font-size:.88rem;color:var(--text-1);">Loading repo telemetry...</div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:.65rem;">🚨 Security &amp; Intrusion Alerts</h3>
+        <div class="table-wrap" style="max-height:220px;overflow-y:auto;">
+          <table>
+            <thead><tr><th>Time</th><th>Actor</th><th>Event</th></tr></thead>
+            <tbody id="survAlertsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:.65rem;">📡 Live HTTP Traffic Surveillance Stream (Auto-refreshes every 5s)</h3>
+      <div class="table-wrap" style="max-height:280px;overflow-y:auto;">
+        <table>
+          <thead><tr><th>Timestamp</th><th>Method</th><th>Endpoint</th><th>Status</th><th>Client IP</th></tr></thead>
+          <tbody id="survTrafficBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: 5 TB Drive Vault -->
   <div id="adm-drive" class="adm-panel" style="display:none;">
-    <div class="card" id="driveVaultCard">Loading Google Drive status...</div>
+    <div class="card" id="driveVaultCard" style="margin-bottom:1.25rem;">Loading Google Drive status...</div>
+    <div class="card">
+      <h3 style="margin-bottom:.65rem;">⬆️ Upload Lab PDF / PLC Program to 5 TB Google Drive</h3>
+      <form id="driveUploadForm" style="display:flex;gap:.75rem;flex-wrap:wrap;align-items:flex-end;">
+        <div class="form-group" style="flex:1;min-width:220px;margin:0;">
+          <label>Resource Title</label>
+          <input class="input" id="upLabel" placeholder="e.g. Exp 05 Starter Ladder PDF" required />
+        </div>
+        <div class="form-group" style="flex:1;min-width:220px;margin:0;">
+          <label>Select File</label>
+          <input class="input" id="upFile" type="file" required />
+        </div>
+        <button class="btn btn-green" type="submit">Upload &amp; Publish to Drive</button>
+      </form>
+    </div>
   </div>
 
   <!-- TAB 3: Security Audit Logs -->
@@ -125,11 +180,56 @@
 
 {% block scripts %}
 <script>
+let SURV_TIMER = null;
 function openAdmTab(id, btn) {
   document.querySelectorAll(".adm-panel").forEach(p => p.style.display = "none");
   document.getElementById(id).style.display = "block";
   document.querySelectorAll("#adminTabs .tab-btn").forEach(b => b.classList.remove("active"));
   if (btn) btn.classList.add("active");
+  clearInterval(SURV_TIMER);
+  if (id === "adm-surv") {
+    loadSurveillance();
+    SURV_TIMER = setInterval(loadSurveillance, 5000);
+  }
+}
+
+async function loadSurveillance() {
+  const res = await fetch("/api/admin/surveillance");
+  const d = await res.json();
+  if (!d.success) return;
+  const s = d.server || {};
+  document.getElementById("survStatus").textContent = s.status || "ONLINE";
+  const up = s.uptime_seconds || 0;
+  document.getElementById("survUptime").textContent = `${Math.floor(up/60)}m ${up%60}s`;
+  document.getElementById("survReqs").textContent = s.total_requests || 0;
+  document.getElementById("survAlerts").textContent = s.security_alerts_count || 0;
+
+  const repo = d.repo || {};
+  const cleanUrl = (repo.repo_url || "").replace(/\.git$/, "");
+  document.getElementById("survRepoBox").innerHTML = `
+    <p><strong>Remote Origin:</strong> <a href="${cleanUrl}" target="_blank" class="mono">${repo.repo_url} ↗</a></p>
+    <p style="margin-top:.35rem;"><strong>Branch:</strong> <span class="badge">${repo.branch}</span> · <strong>Commit:</strong> <code class="mono">${repo.commit}</code></p>
+    <p style="margin-top:.35rem;"><strong>Latest Commit:</strong> ${repo.commit_msg || 'Connected'}</p>
+    <p style="margin-top:.35rem;"><strong>Working Tree Changes:</strong> <span class="mono">${repo.dirty_files}</span> · <strong>2xx/4xx/5xx:</strong> <code class="mono">${JSON.stringify(s.status_counts)}</code></p>
+  `;
+
+  document.getElementById("survAlertsBody").innerHTML = (d.security_alerts || []).length ? d.security_alerts.map(a => `
+    <tr>
+      <td class="mono" style="font-size:.75rem;">${a.timestamp}</td>
+      <td class="mono">${a.actor}</td>
+      <td><span class="badge badge-red">${a.action}</span></td>
+    </tr>
+  `).join("") : `<tr><td colspan="3" style="color:var(--green);">No intrusion or failed-login alerts recorded.</td></tr>`;
+
+  document.getElementById("survTrafficBody").innerHTML = (d.recent_requests || []).map(r => `
+    <tr>
+      <td class="mono" style="font-size:.75rem;">${r.timestamp}</td>
+      <td class="mono">${r.method}</td>
+      <td class="mono" style="color:var(--cyan);">${r.path}</td>
+      <td><span class="badge ${r.status >= 400 ? 'badge-red' : 'badge-green'}">${r.status}</span></td>
+      <td class="mono">${r.ip}</td>
+    </tr>
+  `).join("");
 }
 
 async function loadAdminDashboard() {
@@ -311,6 +411,25 @@ document.getElementById("announceForm").addEventListener("submit", async (e) => 
     }),
   });
   if (res.ok) { showToast("Announcement published!"); e.target.reset(); loadAdminDashboard(); }
+});
+
+document.getElementById("driveUploadForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const fileInput = document.getElementById("upFile");
+  if (!fileInput.files.length) return;
+  const fd = new FormData();
+  fd.append("label", document.getElementById("upLabel").value);
+  fd.append("file", fileInput.files[0]);
+  showToast("Uploading resource to Google Drive...");
+  const res = await fetch("/api/admin/drive/upload-resource", { method: "POST", body: fd });
+  const data = await res.json();
+  if (res.ok && data.success) {
+    showToast(`Uploaded ${data.filename} to Drive!`);
+    e.target.reset();
+    loadAdminDashboard();
+  } else {
+    showToast(data.error || "Upload failed", "err");
+  }
 });
 
 document.addEventListener("DOMContentLoaded", loadAdminDashboard);

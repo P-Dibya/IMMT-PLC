@@ -4011,5 +4011,73 @@
       "size_kb": 67.7,
       "url": "/static/docs/exp 4 by s.pdf"
     }
+  ],
+  "basics_chapters": [
+    {
+      "title": "Introduction to PLC Ladder Diagrams",
+      "highlights": [
+        "A Ladder Diagram (LD)—often called Ladder Logic—is a graphical programming language used to program Programmable Logic Controllers (PLCs). It is one of the most popular languages in industrial automation because its visual layout resembles ",
+        "1. Structure of a Ladder Diagram",
+        "Ladder diagrams get their name from their visual resemblance to a ladder, consisting of two vertical rails connected by horizontal lines called rungs.",
+        "Left Rail: Represents the positive or live voltage supply (power source).",
+        "Right Rail: Represents the neutral or ground (common) line.",
+        "Logic flow moves from left to right."
+      ]
+    },
+    {
+      "title": "Chapter 1 PLC Basics",
+      "highlights": [
+        "A PLC is a microprocessor-based controller with multiple inputs and outputs.",
+        "It uses a programmable memory to store instructions and carry out functions to control machines and processes.",
+        "The PLC performs the logic functions of relays, timers, counters and sequencers. It has the following advantages:",
+        "Low cost Reliability Reprogram ability",
+        "InputsOutputsPLCInputsOutputsPLC",
+        "Fig 1.1 A programmable logic controller"
+      ]
+    },
+    {
+      "title": "Chapter 2",
+      "highlights": [
+        "The PLC scans its inputs and, depending on the program, switches on or off various combinations of outputs. The logic state of the output depends on the input conditions and so the term conditional logic is used.",
+        "A simple example of conditional logic could be stated as follows:",
+        "“A machine switches on if either of two start switches are closed and all of three stop switches are closed.”",
+        "The conditions could be realised by a hard wire solution as shown in Fig 2.1.",
+        "Start 2Stop 1Stop 2Stop 3Start 2Stop 1Stop 2Stop 3+V",
+        "Fig 2.1 Hard-Wire Conditional Logic Example"
+      ]
+    },
+    {
+      "title": "Chapter 3",
+      "highlights": [
+        "Most machine operations are sequential in nature so it is necessary for the PLC to switch outputs depending not only on the input combinations but also on the current stage in the sequence. An output operating at the wrong time could cause ",
+        "A simple automation sequence",
+        "The two cylinders A and B in Fig 3.1 are to go through the sequence",
+        "Reed switches a-, a+, b- and b+ have been fitted to detect the magnetised cylinder pistons through the aluminium cylinder bodies. The 5 port 2 position directional control valves (5/2 DCVs) are double-solenoid operated.",
+        "The PLC wiring diagram is shown in Fig 3.2.",
+        "Each event in a sequence is started by the completion of the previous event. When reed switch a+ ,for example, closes, it signals the end of event A+ (the extension of cylinder A) and the beginning of B+ (the extension of cylinder B)."
+      ]
+    },
+    {
+      "title": "Chapter 4",
+      "highlights": [
+        "It is often necessary for a production sequence to take one route or another based on a decision factor. E.g. if a product is good the process goes on to the next operation, if it is bad the product is rejected. SF chart programming copes e",
+        "When a Start pushbutton is pressed and the gate is closed the cylinder in Fig 4.1 is to extend for 3 seconds and then return. If the start button is pressed but the gate is not shut, an alarm sounds until the gate is closed. A cycle on ligh",
+        "The PLC wiring diagram is shown in Fig 4.2 and the SF chart in Fig 4.3",
+        "StartStartStopStopa-a-a+a+guardguardplcplcY1Y1cycle oncycle onalarmalarm",
+        "S2 (A+)S5(alrm)S3(dly3s)S4 (A-)S2 (A+)S5(alrm)S3(dly3s)S4 (A-)T1-2",
+        "If the guard switch is closed and the start button is pressed then the transition 1-2 is activated and the cylinder cycle starts. If, however the guard is open and the start button is pressed then transition 1-5 becomes active and the alarm"
+      ]
+    },
+    {
+      "title": "Chapter 5",
+      "highlights": [
+        "It is sometimes desirable in sequential systems to carry out certain operations simultaneously. This has the advantage of saving time during each cycle. The SF chart technique known as parallel branching allows for some states to be active ",
+        "T2-3T3-4 S4(wait)S6(wait)S3S5S2S1 T2-3T3-4 S4(wait)S6(wait)S3S5S2S1T1-(2,5)",
+        "Parallel Branching and the SF chart:",
+        "Fig 5.1 shows a SF chart with parallel branching. The inputs and outputs have been temporarily omitted for clarity. The parallel section of the sequence is indicated by the double lines below S1 and below S4 and S6.",
+        "The transition T1-(2,5) energises sumultaneously states 2 and 5 after which the branches 2, 3, 4 and 5,6 proceed independently of eachother. The parallel section of the program only finishes when both branches are complete. To deal with thi",
+        "When a start push button is pressed cylinder A in Fig 5.2 extends and retracts once. At the same time the motor shaft rotates 5 times, each rotation being detected by the proximity switch LS1."
+      ]
+    }
   ]
 }

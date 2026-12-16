@@ -34,6 +34,7 @@
     <button class="tab-btn" onclick="openStuTab('tab-videos', this)">🎬 AI PLC Videos (4)</button>
     <button class="tab-btn" onclick="openStuTab('tab-opcua', this)">📡 OPC UA Tags (449) &amp; TIA</button>
     <button class="tab-btn" onclick="openStuTab('tab-pid', this)">🎛️ PID Gain Simulator</button>
+    <button class="tab-btn" onclick="openStuTab('tab-quiz', this)">📝 PLC Basics &amp; Quiz</button>
     <button class="tab-btn" onclick="openStuTab('tab-docs', this)">📄 Lab PDFs &amp; My Notes</button>
   </div>
 
@@ -131,7 +132,25 @@
     </div>
   </div>
 
-  <!-- TAB 6: PDFs & Drive Notes -->
+  <!-- TAB 6: PLC Basics Study Guide & Quiz -->
+  <div id="tab-quiz" class="stu-panel" style="display:none;">
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="margin-bottom:.75rem;">📖 PLC BASICS Chapters (CSIR-IMMT 2026)</h3>
+        <div id="basicsChaptersList" style="display:flex;flex-direction:column;gap:.75rem;"></div>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem;">
+          <h3>🧪 PLC &amp; SCADA Assessment Quiz</h3>
+          <span class="badge badge-green" id="quizScoreBadge">Best Score: --/5</span>
+        </div>
+        <div id="quizContainer" style="display:flex;flex-direction:column;gap:.85rem;"></div>
+        <button class="btn btn-primary" style="margin-top:1rem;" onclick="submitQuiz()">Submit Quiz &amp; Save Score to Drive</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 7: PDFs & Drive Notes -->
   <div id="tab-docs" class="stu-panel" style="display:none;">
     <div class="grid-2">
       <div class="card">
@@ -184,6 +203,7 @@ async function loadStudentHub() {
   renderOpcTags();
   renderTiaProjects();
   renderDocs();
+  renderBasicsAndQuiz();
 }
 
 function updateStats() {
@@ -550,6 +570,72 @@ function runPidSim() {
       plugins: { legend: { labels: { color: "#eef4fb" } } },
     },
   });
+}
+
+const QUIZ_QUESTIONS = [
+  {
+    q: "1. In a Siemens S7 PLC cyclic scan engine, what happens immediately before OB1 ladder execution?",
+    opts: ["Write Physical Outputs (PIQ)", "Read Physical Inputs into Process Image Input (PII)", "Switch Star to Delta"],
+    ans: 1
+  },
+  {
+    q: "2. In Exp 06 (Star-Delta Starter), why is a short timer gap placed between de-energizing Star K2 and energizing Delta K3?",
+    opts: ["To increase inrush current", "To ensure K2 opens fully before K3 closes and prevent a phase short-circuit", "To reset the 7-segment display"],
+    ans: 1
+  },
+  {
+    q: "3. What raw integer range represents a standard 4–20 mA / 0–10 V Siemens analog input before scaling to 0.0–100.0%?",
+    opts: ["0 to 27648", "0 to 100", "-100 to +100"],
+    ans: 0
+  },
+  {
+    q: "4. Which industrial standard defines alarm lifecycle management (LL, L, H, HH, deadbands)?",
+    opts: ["ISA-101", "ISA-18.2", "IEC 61131-3"],
+    ans: 1
+  },
+  {
+    q: "5. Which OPC UA NodeId prefix is used by the Siemens S7-1500 PLC tag variables in SCADA SYSTEM5.0?",
+    opts: ["ns=3;s=\"...\"", "http://modbus/coil", "COM1:9600"],
+    ans: 0
+  }
+];
+
+function renderBasicsAndQuiz() {
+  const chs = HUB.basics_chapters || [];
+  document.getElementById("basicsChaptersList").innerHTML = chs.length ? chs.map(c => `
+    <div class="card" style="padding:.85rem;background:var(--bg-1);">
+      <strong style="color:var(--cyan);">${c.title}</strong>
+      <ul style="padding-left:1.1rem;margin-top:.35rem;font-size:.82rem;color:var(--text-1);">
+        ${(c.highlights || []).slice(0, 3).map(h => `<li>${h}</li>`).join("")}
+      </ul>
+    </div>
+  `).join("") : `<p style="color:var(--text-1);">Chapters loaded from PLC BASICS manual.</p>`;
+
+  const best = PROGRESS.quiz_score !== undefined ? `${PROGRESS.quiz_score}/${PROGRESS.quiz_total || 5}` : "--/5";
+  document.getElementById("quizScoreBadge").textContent = `Saved Score: ${best}`;
+  document.getElementById("quizContainer").innerHTML = QUIZ_QUESTIONS.map((item, qi) => `
+    <div class="card" style="padding:.8rem;background:var(--bg-1);">
+      <strong style="font-size:.88rem;display:block;margin-bottom:.4rem;">${item.q}</strong>
+      ${item.opts.map((opt, oi) => `
+        <label style="display:flex;gap:.45rem;align-items:center;font-size:.83rem;color:var(--text-1);margin:.25rem 0;cursor:pointer;">
+          <input type="radio" name="qz_${qi}" value="${oi}" style="width:auto;" />
+          <span>${opt}</span>
+        </label>
+      `).join("")}
+    </div>
+  `).join("");
+}
+
+function submitQuiz() {
+  let score = 0;
+  QUIZ_QUESTIONS.forEach((item, qi) => {
+    const picked = document.querySelector(`input[name="qz_${qi}"]:checked`);
+    if (picked && Number(picked.value) === item.ans) score++;
+  });
+  PROGRESS.quiz_score = score;
+  PROGRESS.quiz_total = QUIZ_QUESTIONS.length;
+  document.getElementById("quizScoreBadge").textContent = `Saved Score: ${score}/${QUIZ_QUESTIONS.length}`;
+  saveProgress();
 }
 
 document.addEventListener("DOMContentLoaded", loadStudentHub);

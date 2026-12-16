@@ -14,7 +14,10 @@ Layers:
 import json
 import os
 import secrets
+import subprocess
+import time
 import uuid
+from collections import deque
 from functools import wraps
 from typing import Any, Dict, Optional
 
@@ -60,6 +63,64 @@ CONSENT_COOKIE = "cae_cookie_consent"
 THEME_COOKIE = "cae_theme"
 
 drive_db = DriveStorage()
+
+SERVER_STARTED_AT = time.time()
+SERVER_STARTED_ISO = utc_now()
+TRAFFIC_STATS: Dict[str, Any] = {
+    "total_requests": 0,
+    "status_counts": {"2xx": 0, "3xx": 0, "4xx": 0, "5xx": 0},
+    "route_hits": {},
+    "security_alerts": 0,
+}
+RECENT_REQUESTS = deque(maxlen=40)
+
+
+@app.after_request
+def _record_surveillance_metrics(response):
+    path = request.path
+    if not path.startswith("/static/") and path != "/api/admin/surveillance":
+        TRAFFIC_STATS["total_requests"] += 1
+        bucket = f"{response.status_code // 100}xx"
+        TRAFFIC_STATS["status_counts"][bucket] = TRAFFIC_STATS["status_counts"].get(bucket, 0) + 1
+        TRAFFIC_STATS["route_hits"][path] = TRAFFIC_STATS["route_hits"].get(path, 0) + 1
+        if response.status_code in (401, 403):
+            TRAFFIC_STATS["security_alerts"] += 1
+        RECENT_REQUESTS.appendleft({
+            "timestamp": utc_now(),
+            "method": request.method,
+            "path": path,
+            "status": response.status_code,
+            "ip": request.remote_addr or "127.0.0.1",
+        })
+    return response
+
+
+def _get_git_repo_status() -> Dict[str, Any]:
+    info = {
+        "repo_url": "https://github.com/P-Dibya/IMMT-PLC.git",
+        "branch": "main",
+        "commit": "unknown",
+        "commit_msg": "",
+        "dirty_files": 0,
+    }
+    try:
+        r_url = subprocess.run(["git", "-C", BASE_DIR, "remote", "get-url", "origin"], capture_output=True, text=True, timeout=5)
+        if r_url.returncode == 0 and r_url.stdout.strip():
+            info["repo_url"] = r_url.stdout.strip()
+        r_br = subprocess.run(["git", "-C", BASE_DIR, "rev-parse", "--abbrev-ref", "HEAD"], capture_output=True, text=True, timeout=5)
+        if r_br.returncode == 0:
+            info["branch"] = r_br.stdout.strip()
+        r_log = subprocess.run(["git", "-C", BASE_DIR, "log", "-1", "--pretty=%h|%s"], capture_output=True, text=True, timeout=5)
+        if r_log.returncode == 0 and "|" in r_log.stdout:
+            h, msg = r_log.stdout.strip().split("|", 1)
+            info["commit"] = h
+            info["commit_msg"] = msg
+        r_st = subprocess.run(["git", "-C", BASE_DIR, "status", "--porcelain"], capture_output=True, text=True, timeout=5)
+        if r_st.returncode == 0:
+            info["dirty_files"] = len([ln for ln in r_st.stdout.splitlines() if ln.strip()])
+    except Exception:
+        pass
+    return info
 
 
 def _load_kb() -> Dict[str, Any]:
@@ -709,6 +770,9 @@ def api_save_student_progress():
         existing["watched_videos"] = list(dict.fromkeys([str(x) for x in data["watched_videos"]]))
     if "notes" in data:
         existing["notes"] = str(data["notes"])[:8000]
+    if "quiz_score" in data and data["quiz_score"] is not None:
+        existing["quiz_score"] = int(data["quiz_score"])
+        existing["quiz_total"] = int(data.get("quiz_total", 5))
     existing["updated_at"] = utc_now()
     records[user["id"]] = existing
     drive_db.write_json("progress.json", prog_db, async_drive=True)
@@ -871,22 +935,95 @@ def api_admin_drive_backup():
     return jsonify({"success": True, **snap})
 
 
+@app.route("/api/admin/drive/upload-resource", methods=["POST"])
+@admin_required
+def api_admin_upload_resource():
+    admin = get_current_admin()
+    if "file" not in request.files:
+        return jsonify({"success": False, "error": "No file provided."}), 400
+    f = request.files["file"]
+    if not f or not f.filename:
+        return jsonify({"success": False, "error": "Empty filename."}), 400
+    from werkzeug.utils import secure_filename
+    fname = secure_filename(f.filename)
+    if not fname:
+        return jsonify({"success": False, "error": "Invalid filename."}), 400
+
+    docs_dir = os.path.join(BASE_DIR, "static", "docs")
+    os.makedirs(docs_dir, exist_ok=True)
+    dst = os.path.join(docs_dir, fname)
+    f.save(dst)
+    label = (request.form.get("label") or fname).strip()
+    drive_id = drive_db.upload_asset("docs", dst)
+
+    kb_path = os.path.join(DATA_DIR, "plc_knowledge_base.json")
+    kb = _load_kb()
+    docs = kb.setdefault("docs", [])
+    docs = [d for d in docs if d.get("filename") != fname]
+    docs.insert(0, {
+        "filename": fname,
+        "label": label,
+        "size_kb": round(os.path.getsize(dst) / 1024, 1),
+        "url": f"/static/docs/{fname}",
+        "drive_id": drive_id,
+    })
+    kb["docs"] = docs
+    with open(kb_path, "w", encoding="utf-8") as kf:
+        json.dump(kb, kf, indent=2, ensure_ascii=False)
+
+    _append_audit(admin["email"], "admin", "DRIVE_RESOURCE_UPLOADED", f"Uploaded {fname} -> Drive ID {drive_id}")
+    return jsonify({"success": True, "filename": fname, "drive_id": drive_id})
+
+
+@app.route("/api/admin/surveillance", methods=["GET"])
+@admin_required
+def api_admin_surveillance():
+    uptime_sec = int(time.time() - SERVER_STARTED_AT)
+    audits = drive_db.read_json("audit_logs.json").get("events", [])
+    alerts = [
+        e for e in audits
+        if "FAILED" in e.get("action", "") or "BLOCKED" in e.get("action", "") or "DELETED" in e.get("action", "")
+    ][:20]
+    users = drive_db.read_json("users.json").get("users", [])
+    return jsonify({
+        "success": True,
+        "server": {
+            "status": "ONLINE",
+            "started_at": SERVER_STARTED_ISO,
+            "uptime_seconds": uptime_sec,
+            "total_requests": TRAFFIC_STATS["total_requests"],
+            "status_counts": TRAFFIC_STATS["status_counts"],
+            "security_alerts_count": TRAFFIC_STATS["security_alerts"],
+            "route_hits": TRAFFIC_STATS["route_hits"],
+        },
+        "recent_requests": list(RECENT_REQUESTS),
+        "security_alerts": alerts,
+        "active_accounts": sum(1 for u in users if u.get("status") == "active"),
+        "suspended_accounts": sum(1 for u in users if u.get("status") != "active"),
+        "repo": _get_git_repo_status(),
+        "drive_status": drive_db.get_status(),
+    })
+
+
 @app.route("/api/health", methods=["GET"])
 def api_health():
     return jsonify({
         "status": "ok",
         "timestamp": utc_now(),
+        "uptime_seconds": int(time.time() - SERVER_STARTED_AT),
         "drive_folder": drive_db.get_status().get("root_folder_id"),
     })
 
 
 if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 5050))
+    host = "0.0.0.0" if "PORT" in os.environ else "127.0.0.1"
     print("=" * 72)
     print("Cyber Automation & CSIR-IMMT PLC/SCADA Multi-Layer Portal")
-    print("Starting Flask server on http://127.0.0.1:5050")
-    print("  Public Portal : http://127.0.0.1:5050/")
-    print("  Student Login : http://127.0.0.1:5050/login/student")
-    print("  Admin Login   : http://127.0.0.1:5050/login/admin")
-    print("  Privacy Center: http://127.0.0.1:5050/privacy")
+    print(f"Starting Flask server on http://{host}:{port}")
+    print(f"  Public Portal : http://{host}:{port}/")
+    print(f"  Student Login : http://{host}:{port}/login/student")
+    print(f"  Admin Login   : http://{host}:{port}/login/admin")
+    print(f"  Privacy Center: http://{host}:{port}/privacy")
     print("=" * 72)
-    app.run(host="127.0.0.1", port=5050, debug=False, threaded=True)
+    app.run(host=host, port=port, debug=False, threaded=True)

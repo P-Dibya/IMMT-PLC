@@ -28,7 +28,7 @@
         <label>Admin Password</label>
         <input class="input" id="admPassword" type="password" required placeholder="Enter administrator password" />
       </div>
-      <button class="btn btn-amber" style="width:100%;" type="submit">Unlock Admin Command Center</button>
+      <button class="btn btn-amber" id="admSignInBtn" style="width:100%;" type="button" onclick="submitAdminLogin()">Unlock Admin Command Center</button>
 
       <div class="card" style="margin-top:1rem;padding:.8rem;background:var(--bg-1);font-size:.8rem;color:var(--text-1);">
         <strong>Configured Admin Account:</strong><br/>
@@ -42,26 +42,43 @@
 
 {% block scripts %}
 <script>
-document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
-  e.preventDefault();
+async function submitAdminLogin() {
   const alertEl = document.getElementById("adminAuthAlert");
   alertEl.style.display = "none";
-  const res = await fetch("/api/auth/admin/login", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      identity: document.getElementById("admIdentity").value,
-      password: document.getElementById("admPassword").value,
-    }),
-  });
-  const data = await res.json();
-  if (res.ok && data.success) {
-    window.location.href = data.redirect || "/admin";
-  } else {
+  const identity = document.getElementById("admIdentity").value.trim();
+  const password = document.getElementById("admPassword").value;
+  if (!identity || !password) {
     alertEl.className = "alert alert-err";
-    alertEl.textContent = data.error || "Admin login failed.";
+    alertEl.textContent = "Please enter your Admin username/email and password.";
     alertEl.style.display = "block";
+    return;
   }
+  const btn = document.getElementById("admSignInBtn");
+  btn.disabled = true;
+  btn.textContent = "Unlocking...";
+  try {
+    const res = await fetch("/api/auth/admin/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ identity, password }),
+    });
+    const data = await res.json();
+    if (res.ok && data.success) {
+      window.location.href = data.redirect || "/admin";
+    } else {
+      alertEl.className = "alert alert-err";
+      alertEl.textContent = data.error || "Admin login failed.";
+      alertEl.style.display = "block";
+    }
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Unlock Admin Command Center";
+  }
+}
+
+document.getElementById("adminLoginForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  submitAdminLogin();
 });
 </script>
 {% endblock %}

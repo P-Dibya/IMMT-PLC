@@ -11,12 +11,12 @@
       "status": "active",
       "password_hash": "scrypt:32768:8:1$1pWgkHLtk9qlgQaJ$a39f073638c3c750d3820160e50e92177cafd10847b5073eac8320c57e1fb30853f9339674168662575fd88625b32b2585ae451625dbf0a96a074816dd7e0e75",
       "created_at": "2026-12-15T13:31:58.923596Z",
-      "last_login": "2026-12-15T13:44:10.747911Z",
+      "last_login": "2026-12-16T06:28:43.950324Z",
       "cookie_consent": {
         "essential": true,
         "functional": true,
         "analytics": true,
-        "updated_at": "2026-12-15T13:31:58.923596Z"
+        "updated_at": "2026-12-15T14:33:17.588593Z"
       }
     },
     {
@@ -30,7 +30,7 @@
       "status": "active",
       "password_hash": "scrypt:32768:8:1$l9kqM4fddkvuQ7xH$0280c3db6f425e272f1fff01437c5df6733d6738b5e74145fbe140effe5586e2d5deef8c267965d82f50ff18521ea78a035cab855a7a5064a1006d3a58567fef",
       "created_at": "2026-12-15T13:31:58.923596Z",
-      "last_login": "2026-12-15T13:42:16.534041Z",
+      "last_login": "2026-12-16T04:34:25.908088Z",
       "cookie_consent": {
         "essential": true,
         "functional": true,
@@ -55,6 +55,25 @@
         "functional": true,
         "analytics": true,
         "updated_at": "2026-12-15T13:31:58.923596Z"
+      }
+    },
+    {
+      "id": "stu-8ce7dc67",
+      "username": "sahoo-plc",
+      "email": "sahoo@gmail.com",
+      "full_name": "Sahoo",
+      "role": "student",
+      "department": "Electronics & Instrumentation Engineering",
+      "batch": "IMMT-2026-Batch-A",
+      "status": "active",
+      "password_hash": "scrypt:32768:8:1$BV5UpSIDZVmoQKGY$e33b461fa112f0d27718269558b7e553bdf64c43146f0e6ef62e7575f023bedfde4ad359108948f95eb544aa3a95e91da5fba801307615085f4237ca1dd1a918",
+      "created_at": "2026-12-15T14:44:32.941405Z",
+      "last_login": "2026-12-15T14:44:32.941405Z",
+      "cookie_consent": {
+        "essential": true,
+        "functional": true,
+        "analytics": true,
+        "updated_at": "2026-12-15T14:47:10.739089Z"
       }
     }
   ]

@@ -204,6 +204,28 @@ def main():
             shutil.copy2(src, dst)
             docs_list.append({"filename": fn, "label": label, "size_kb": round(os.path.getsize(dst) / 1024, 1), "url": f"/static/docs/{fn}"})
 
+    # 7. Extract PLC BASICS.docx chapters
+    basics_chapters = []
+    basics_path = r"d:\Dibya Jyoti Practice\PLC Programming\PLC BASICS.docx"
+    if os.path.exists(basics_path):
+        with zipfile.ZipFile(basics_path) as z:
+            broot = ET.fromstring(z.read("word/document.xml"))
+        bparas = [
+            "".join(t.text for t in p.findall(".//w:t", ns) if t.text).strip()
+            for p in broot.findall(".//w:p", ns)
+        ]
+        bparas = [p for p in bparas if p]
+        cur_ch = None
+        for bp in bparas[14:]:
+            if re.match(r"^(Introduction to PLC Ladder Diagrams|Chapter \d.*)$", bp):
+                if cur_ch:
+                    basics_chapters.append(cur_ch)
+                cur_ch = {"title": bp, "highlights": []}
+            elif cur_ch and len(cur_ch["highlights"]) < 6 and len(bp) > 25:
+                cur_ch["highlights"].append(bp[:240])
+        if cur_ch:
+            basics_chapters.append(cur_ch)
+
     kb = {
         "experiments": exps,
         "training_schedule": schedule_rows,
@@ -212,6 +234,7 @@ def main():
         "opcua_tags": opcua_tags,
         "tia_projects": tia_projects,
         "docs": docs_list,
+        "basics_chapters": basics_chapters,
     }
     out_json = os.path.join(base_out, "data/plc_knowledge_base.json")
     with open(out_json, "w", encoding="utf-8") as f:

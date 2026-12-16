@@ -1,6 +1,66 @@
 {
   "records": [
     {
+      "id": "cns-c372c96f",
+      "user_id": "stu-a0016500",
+      "email": "verify_test_stu@example.com",
+      "essential": true,
+      "functional": true,
+      "analytics": false,
+      "updated_at": "2026-12-16T06:28:43.643234Z",
+      "source": "student_registration"
+    },
+    {
+      "id": "cns-eb375b30",
+      "user_id": "stu-aabe45a2",
+      "email": "verify_test_stu@example.com",
+      "essential": true,
+      "functional": true,
+      "analytics": false,
+      "updated_at": "2026-12-16T04:34:08.244099Z",
+      "source": "student_registration"
+    },
+    {
+      "id": "cns-11cc42e7",
+      "user_id": "stu-31092792",
+      "email": "verify_test_stu@example.com",
+      "essential": true,
+      "functional": true,
+      "analytics": false,
+      "updated_at": "2026-12-16T04:33:36.240557Z",
+      "source": "student_registration"
+    },
+    {
+      "id": "cns-4e163dd8",
+      "user_id": "stu-8ce7dc67",
+      "email": "sahoo@gmail.com",
+      "essential": true,
+      "functional": true,
+      "analytics": true,
+      "updated_at": "2026-12-15T14:47:10.739089Z",
+      "source": "cookie_banner"
+    },
+    {
+      "id": "cns-3f19eb60",
+      "user_id": "stu-8ce7dc67",
+      "email": "sahoo@gmail.com",
+      "essential": true,
+      "functional": true,
+      "analytics": false,
+      "updated_at": "2026-12-15T14:44:32.941405Z",
+      "source": "student_registration"
+    },
+    {
+      "id": "cns-e3ca8ecc",
+      "user_id": "adm-d827c1af",
+      "email": "sahoodebuna78@gmail.com",
+      "essential": true,
+      "functional": true,
+      "analytics": true,
+      "updated_at": "2026-12-15T14:33:17.588593Z",
+      "source": "cookie_banner"
+    },
+    {
       "id": "cns-047c754f",
       "user_id": "stu-4745e1f6",
       "email": "verify_test_stu@example.com",

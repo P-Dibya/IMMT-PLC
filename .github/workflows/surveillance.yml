@@ -1,0 +1,42 @@
+name: Online Surveillance & Portal CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+jobs:
+  surveillance-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout P-Dibya/IMMT-PLC
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install portal dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install Flask Werkzeug itsdangerous gunicorn
+
+      - name: Verify Multi-Layer Portal, Auth Isolation & Surveillance Endpoints
+        run: |
+          python -c "
+          import app as portal
+          with portal.app.test_client() as c:
+              h = c.get('/api/health')
+              assert h.status_code == 200 and h.get_json()['status'] == 'ok', h.data
+              ov = c.get('/api/public/overview')
+              assert ov.status_code == 200 and ov.get_json()['experiment_count'] == 19
+              # Confirm Admin surveillance endpoint requires admin authentication
+              surv_unauth = c.get('/api/admin/surveillance')
+              assert surv_unauth.status_code == 403
+              print('CI Surveillance & Health Check PASSED')
+          "

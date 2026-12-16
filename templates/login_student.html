@@ -31,7 +31,7 @@
         <label>Password</label>
         <input class="input" id="stuPassword" type="password" required placeholder="Enter your password" />
       </div>
-      <button class="btn btn-primary" style="width:100%;" type="submit">Sign In to Student Hub</button>
+      <button class="btn btn-primary" id="stuSignInBtn" style="width:100%;" type="button" onclick="submitStudentLogin()">Sign In to Student Hub</button>
 
       <div class="card" style="margin-top:1rem;padding:.8rem;background:var(--bg-1);font-size:.8rem;color:var(--text-1);">
         <strong>Demo Student Account:</strong><br/>
@@ -101,22 +101,37 @@ function showAuthMsg(msg, ok = false) {
   el.style.display = "block";
 }
 
-document.getElementById("studentLoginForm").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const res = await fetch("/api/auth/student/login", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      identity: document.getElementById("stuIdentity").value,
-      password: document.getElementById("stuPassword").value,
-    }),
-  });
-  const data = await res.json();
-  if (res.ok && data.success) {
-    window.location.href = data.redirect || "/student";
-  } else {
-    showAuthMsg(data.error || "Login failed.");
+async function submitStudentLogin() {
+  const identity = document.getElementById("stuIdentity").value.trim();
+  const password = document.getElementById("stuPassword").value;
+  if (!identity || !password) {
+    showAuthMsg("Please enter your student email/username and password.");
+    return;
   }
+  const btn = document.getElementById("stuSignInBtn");
+  btn.disabled = true;
+  btn.textContent = "Signing in...";
+  try {
+    const res = await fetch("/api/auth/student/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ identity, password }),
+    });
+    const data = await res.json();
+    if (res.ok && data.success) {
+      window.location.href = data.redirect || "/student";
+    } else {
+      showAuthMsg(data.error || "Login failed.");
+    }
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Sign In to Student Hub";
+  }
+}
+
+document.getElementById("studentLoginForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  submitStudentLogin();
 });
 
 document.getElementById("studentRegisterForm").addEventListener("submit", async (e) => {
