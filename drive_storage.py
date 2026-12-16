@@ -73,14 +73,17 @@ class DriveStorage:
         exe = shutil.which("gdrive") or "gdrive"
         last_res = None
         for attempt in range(retries):
-            last_res = subprocess.run(
-                [exe] + args,
-                capture_output=True,
-                text=True,
-                timeout=timeout,
-                encoding="utf-8",
-                errors="replace",
-            )
+            try:
+                last_res = subprocess.run(
+                    [exe] + args,
+                    capture_output=True,
+                    text=True,
+                    timeout=timeout,
+                    encoding="utf-8",
+                    errors="replace",
+                )
+            except (OSError, subprocess.SubprocessError) as exc:
+                return subprocess.CompletedProcess([exe] + args, returncode=127, stdout="", stderr=str(exc))
             if last_res.returncode == 0:
                 return last_res
             err_txt = (last_res.stderr or "") + (last_res.stdout or "")

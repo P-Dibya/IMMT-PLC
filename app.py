@@ -40,14 +40,22 @@ app = Flask(__name__, template_folder="templates", static_folder="static")
 
 
 def _load_or_create_secret() -> str:
+    env_secret = os.environ.get("APP_SECRET") or os.environ.get("SECRET_KEY")
+    if env_secret and env_secret.strip():
+        return env_secret.strip()
     os.makedirs(DATA_DIR, exist_ok=True)
     secret_path = os.path.join(DATA_DIR, ".app_secret")
-    if os.path.exists(secret_path):
-        with open(secret_path, "r", encoding="utf-8") as f:
-            val = f.read().strip()
-            if val:
-                return val
     val = secrets.token_hex(32)
+    try:
+        # Exclusive create avoids a multi-worker startup race on Gunicorn.
+        with open(secret_path, "x", encoding="utf-8") as f:
+            f.write(val)
+        return val
+    except FileExistsError:
+        with open(secret_path, "r", encoding="utf-8") as f:
+            existing = f.read().strip()
+            if existing:
+                return existing
     with open(secret_path, "w", encoding="utf-8") as f:
         f.write(val)
     return val
